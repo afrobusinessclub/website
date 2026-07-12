@@ -617,6 +617,152 @@
             background: #E5C158;
         }
 
+        /* RESPONSIVE STYLING FOR TABLETS AND MOBILE */
+        @media (max-width: 1024px) {
+            html {
+                scroll-snap-type: none;
+                overflow-y: auto;
+                height: auto;
+            }
+
+            body {
+                height: auto;
+            }
+
+            .slide-page {
+                width: 100vw;
+                height: auto;
+                min-height: 100vh;
+                scroll-snap-align: none;
+                scroll-snap-stop: normal;
+                padding: 40px 24px;
+                overflow: visible;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 30px;
+            }
+
+            .slide-body {
+                height: auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+
+            .slide-title {
+                font-size: 2.2rem;
+            }
+
+            .closing-title {
+                font-size: 2.6rem;
+            }
+
+            /* Invitees Grid (Slide 3) - 2 Columns */
+            .invite-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* General */
+            .slide-page {
+                padding: 35px 20px;
+                gap: 20px;
+            }
+
+            /* Cover Slide */
+            .cover-slide {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .cover-left {
+                padding: 30px 10px;
+                height: auto;
+            }
+
+            .cover-right {
+                height: 260px;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--card-border);
+                padding: 20px 0;
+            }
+
+            .cover-right img {
+                max-width: 80% !important;
+                height: auto !important;
+            }
+
+            .cover-decor {
+                width: 260px;
+                height: 260px;
+            }
+
+            .cover-decor::before {
+                width: 180px;
+                height: 180px;
+            }
+
+            .logo-wordmark {
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+
+            /* Metrics Grid (Slide 2) */
+            .metrics-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .metric-card {
+                padding: 20px 16px;
+            }
+
+            /* Slide Grid Split (Slide 4 & 5) */
+            .slide-grid-split {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                height: auto;
+            }
+
+            /* Details Grid (Slide 6) */
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .cohost-panel, .logistics-card {
+                padding: 20px;
+            }
+
+            /* Button alignments */
+            .rsvp-button, .contact-pill {
+                align-self: center;
+                display: inline-flex;
+                justify-content: center;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .invite-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .slide-title {
+                font-size: 1.8rem;
+            }
+
+            .closing-title {
+                font-size: 2.2rem;
+            }
+        }
+
         /* PRINT STYLING - OPTIMIZED FOR LANDSCAPE PDF EXPORT */
         @page {
             size: 1200px 675px;
@@ -721,7 +867,7 @@
         <div class="cover-left">
             <div class="logo-wordmark">AFRO BUSINESS CLUB</div>
             <div style="display: flex;"><span class="slide-tag">VIP Executive Invitation</span></div>
-            <h1 class="slide-title" style="font-size: 2.8rem; margin-top: 12px; margin-bottom: 12px;">VIP E-Commerce
+            <h1 class="slide-title" style="margin-top: 12px; margin-bottom: 12px;">VIP E-Commerce
                 Executive Dinner</h1>
             <p class="slide-desc" style="font-size: 1.05rem; margin-bottom: 24px; color: #E5E5E5;">
                 An intimate, structured dining roundtable connecting Montreal's top e-commerce players and local DTC
