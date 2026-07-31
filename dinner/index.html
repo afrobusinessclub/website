@@ -1,77 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afro Business Club | VIP E-Commerce Dinner Invitation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Afro Business Club | Le Dîner & Masterclass des Entrepreneurs</title>
+    <meta name="description"
+        content="Un concept exclusif réunissant 10 à 20 entrepreneurs de la communauté autour d'un dîner gastronomique suivi d'une Masterclass d'élite. Postulez pour rejoindre la prochaine édition.">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap"
         rel="stylesheet">
 
     <style>
+        /* ==========================================================================
+           MOBILE-FIRST DESIGN SYSTEM (Base styles target mobile devices first)
+           ========================================================================== */
         :root {
-            --bg-color: #0B0A08;
-            /* Deep Ebony / Charcoal */
-            --card-bg: rgba(24, 22, 19, 0.75);
-            /* Dark brown-tinted slate */
-            --card-border: rgba(212, 175, 55, 0.08);
-            /* Transparent gold border */
+            --bg-color: #0A0908;
+            --card-bg: rgba(22, 20, 17, 0.85);
+            --card-border: rgba(212, 175, 55, 0.15);
+            --card-border-hover: rgba(212, 175, 55, 0.4);
             --primary: #D4AF37;
-            /* Warm Gold */
-            --primary-glow: rgba(212, 175, 55, 0.2);
+            --primary-light: #F7E7B4;
+            --primary-glow: rgba(212, 175, 55, 0.25);
             --secondary: #2D6A4F;
-            /* Forest Green */
-            --secondary-glow: rgba(45, 106, 79, 0.25);
+            --secondary-glow: rgba(45, 106, 79, 0.3);
             --accent: #E07A5F;
-            /* Terracotta */
             --text-main: #FFFFFF;
             --text-muted: #A3A3A3;
-            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --touch-height: 52px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         html {
-            scroll-snap-type: y mandatory;
-            overflow-y: scroll;
-            height: 100%;
+            scroll-behavior: smooth;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 16px;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
             position: relative;
-            height: 100%;
-            margin: 0;
-            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.5;
+            padding-bottom: 90px; /* Space for mobile sticky bottom CTA */
         }
 
-        /* Ambient Background Mesh Gradients (Luxury Heritage Palette) */
+        /* Ambient Glow Mesh */
         .ambient-mesh {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
             overflow: hidden;
             background:
-                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(45, 106, 79, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(224, 122, 95, 0.04) 0%, transparent 40%);
+                radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(45, 106, 79, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 50% 85%, rgba(224, 122, 95, 0.08) 0%, transparent 45%);
             pointer-events: none;
         }
 
-        /* Premium Abstract Geometric African Pattern Overlay */
         .pattern-overlay {
             position: fixed;
             top: 0;
@@ -79,778 +84,863 @@
             width: 100%;
             height: 100%;
             z-index: -1;
-            opacity: 0.015;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M0 40 L40 0 L80 40 L40 80 Z M40 15 L65 40 L40 65 L15 40 Z M40 30 L50 40 L40 50 L30 40 Z' fill='%23D4AF37' stroke='none'/%3E%3C/svg%3E");
-            background-size: 80px 80px;
+            opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M0 40 L40 0 L80 40 L40 80 Z M40 15 L65 40 L40 65 L15 40 Z' fill='%23D4AF37' stroke='none'/%3E%3C/svg%3E");
+            background-size: 60px 60px;
             pointer-events: none;
         }
 
-        /* 16:9 Full Screen Slide Container */
-        .slide-page {
-            width: 100vw;
-            height: 100vh;
-            background: var(--card-bg);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.05);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 50px 60px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-            scroll-snap-align: start;
-            scroll-snap-stop: always;
+        /* Mobile Container Base */
+        .container {
+            width: 100%;
+            padding-left: 18px;
+            padding-right: 18px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Buttons (Touch-Optimized for Mobile) */
+        .btn-primary {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0A0908;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            min-height: var(--touch-height);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            width: 100%; /* Mobile first: full width buttons */
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
             transition: var(--transition);
         }
 
-        .slide-page:hover {
-            border-color: rgba(212, 175, 55, 0.16);
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+        .btn-primary:active {
+            transform: scale(0.98);
         }
 
-        /* Top linear highlight */
-        .slide-page::before {
-            content: '';
-            position: absolute;
+        .btn-primary .arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .btn-secondary {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            min-height: var(--touch-height);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        /* Mobile Header & Nav Drawer */
+        header {
+            position: sticky;
             top: 0;
+            z-index: 100;
+            background: rgba(10, 9, 8, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-logo img {
+            height: 32px;
+            width: auto;
+            mix-blend-mode: screen;
+        }
+
+        .brand-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: #FFF;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .desktop-nav-links {
+            display: none; /* Hidden on mobile */
+        }
+
+        .mobile-drawer {
+            display: none;
+            position: fixed;
+            top: 68px;
             left: 0;
             width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
-            z-index: 2;
+            background: #12100D;
+            border-bottom: 1px solid var(--primary);
+            padding: 24px 20px;
+            z-index: 99;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
         }
 
-        /* Slide Layouts */
-        .slide-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
+        .mobile-drawer.active {
+            display: block;
         }
 
-        .slide-tag {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--primary);
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px solid rgba(212, 175, 55, 0.15);
-            padding: 6px 14px;
-            border-radius: 50px;
-            display: inline-flex;
-            width: fit-content;
-        }
-
-        .slide-footer-branding {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            opacity: 0.5;
-        }
-
-        .slide-body {
-            height: 100%;
+        .mobile-nav-links {
+            list-style: none;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-        }
-
-        .slide-grid-split {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 40px;
-            align-items: center;
-            height: 100%;
-        }
-
-        /* Typography */
-        .slide-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.8rem;
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.5px;
-            margin-bottom: 16px;
-            background: linear-gradient(135deg, #FFFFFF 50%, var(--primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .slide-desc {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: var(--text-muted);
+            gap: 16px;
             margin-bottom: 24px;
         }
 
-        /* Cover Slide Specifics */
-        .cover-slide {
-            padding: 0;
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            align-items: center;
+        .mobile-nav-links a {
+            color: #E0E0E0;
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: block;
+            padding: 8px 0;
         }
 
-        .cover-left {
-            padding: 60px;
+        /* Persistent Mobile Bottom Sticky Bar */
+        .mobile-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 90;
+            background: rgba(10, 9, 8, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .bottom-bar-info {
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            height: 100%;
         }
 
-        .cover-right {
-            height: 100%;
-            background: linear-gradient(135deg, rgba(45, 106, 79, 0.2) 0%, rgba(11, 10, 8, 0.85) 100%);
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-left: 1px solid var(--card-border);
-            overflow: hidden;
-        }
-
-        .cover-decor {
-            position: absolute;
-            width: 350px;
-            height: 350px;
-            border: 2px solid rgba(212, 175, 55, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .cover-decor::before {
-            content: '';
-            width: 250px;
-            height: 250px;
-            border: 1px dashed rgba(45, 106, 79, 0.25);
-            border-radius: 50%;
-        }
-
-        .logo-wordmark {
+        .bottom-bar-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 900;
-            letter-spacing: 5px;
-            background: linear-gradient(135deg, #FFF 0%, var(--primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 30px;
-        }
-
-        .cover-badge {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 800;
-            letter-spacing: 2px;
-            color: #000;
-            background: var(--primary);
-            padding: 10px 22px;
-            border-radius: 50px;
-            align-self: flex-start;
-            text-transform: uppercase;
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
-            margin-top: 15px;
+            color: #FFFFFF;
         }
 
-        /* 3-Column Metrics Grid (Slide 2) */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 15px;
-        }
-
-        .metric-card {
-            background: rgba(25, 23, 20, 0.45);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 30px 24px;
-            position: relative;
-            overflow: hidden;
-            transition: var(--transition);
-        }
-
-        .metric-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            filter: blur(3px) brightness(0.25);
-            z-index: 0;
-            transition: var(--transition);
-        }
-
-        .metric-card.img-members::before {
-            background-image: url('images/dinner1.png');
-        }
-
-        .metric-card.img-events::before {
-            background-image: url('images/dinner2.png');
-        }
-
-        .metric-card.img-guests::before {
-            background-image: url('images/dinner3.png');
-        }
-
-        .metric-card:hover {
-            border-color: rgba(212, 175, 55, 0.25);
-            transform: translateY(-4px);
-        }
-
-        .metric-card:hover::before {
-            filter: blur(1.5px) brightness(0.35);
-            transform: scale(1.05);
-        }
-
-        .metric-card>* {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Blurred Slide Background */
-        .blurred-bg-slide {
-            position: relative;
-        }
-
-        .blurred-bg-slide::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('images/dinner3.png');
-            background-size: cover;
-            background-position: center;
-            filter: blur(5px) brightness(0.22);
-            transform: scale(1.05);
-            z-index: 0;
-        }
-
-        .blurred-bg-slide>* {
-            position: relative;
-            z-index: 2;
-        }
-
-        .metric-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            margin-bottom: 16px;
-        }
-
-        .metric-card.gold .metric-icon {
-            background: rgba(212, 175, 55, 0.12);
-            border: 1px solid rgba(212, 175, 55, 0.3);
+        .bottom-bar-sub {
+            font-size: 0.75rem;
             color: var(--primary);
         }
 
-        .metric-card.green .metric-icon {
-            background: rgba(45, 106, 79, 0.12);
-            border: 1px solid rgba(45, 106, 79, 0.3);
-            color: #4AD693;
+        .mobile-bottom-bar .btn-primary {
+            width: auto;
+            min-height: 44px;
+            padding: 10px 20px;
+            font-size: 0.88rem;
+            flex-shrink: 0;
         }
 
-        .metric-card.terracotta .metric-icon {
-            background: rgba(224, 122, 95, 0.12);
-            border: 1px solid rgba(224, 122, 95, 0.3);
-            color: var(--accent);
+        /* Mobile Sections Base */
+        section {
+            padding: 50px 0;
         }
 
-        .metric-label {
+        .section-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-badge {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #FFF;
-            margin-bottom: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 5px 14px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
         }
 
-        .metric-desc {
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Hero Section (Mobile) */
+        .hero {
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.1rem;
+            font-weight: 900;
+            line-height: 1.18;
+            letter-spacing: -0.5px;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #FFFFFF 40%, var(--primary) 85%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 0.98rem;
+            color: #D6D6D6;
+            margin-bottom: 28px;
+            line-height: 1.65;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+
+        /* Mobile Highlights Grid (Compact 2x2) */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .highlight-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .highlight-icon {
+            font-size: 1.2rem;
+            width: 36px;
+            height: 36px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .highlight-text h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .highlight-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Concept 2-Step Cards (Mobile) */
+        .concept-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .concept-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            position: relative;
+            backdrop-filter: blur(12px);
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 20px 20px 0 0;
+        }
+
+        .concept-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: rgba(212, 175, 55, 0.3);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .concept-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+
+        .concept-card p {
             font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .concept-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .concept-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #E0E0E0;
+        }
+
+        .concept-features li span {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Masterclass Topics (Mobile) */
+        .topics-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .topic-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .topic-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .topic-card h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        .topic-card p {
+            font-size: 0.85rem;
             color: var(--text-muted);
             line-height: 1.5;
         }
 
-        /* Target Invitees Grid (Slide 3) */
-        .invite-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin-top: 15px;
-        }
-
-        .invite-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 20px 16px;
-            transition: var(--transition);
-        }
-
-        .invite-card:hover {
-            border-color: rgba(212, 175, 55, 0.2);
-            background: rgba(255, 255, 255, 0.03);
-            transform: scale(1.02);
-        }
-
-        .invite-name {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 4px;
-        }
-
-        .invite-desc {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            line-height: 1.4;
-        }
-
-        /* Discussion Pillars (Slide 5) */
-        .pillars-list {
-            list-style: none;
+        /* Mystery Theme Secret Banner (Mobile) */
+        .secret-banner {
+            background: linear-gradient(135deg, rgba(45, 106, 79, 0.25) 0%, rgba(22, 20, 17, 0.9) 100%);
+            border: 1px solid rgba(45, 106, 79, 0.4);
+            border-radius: var(--radius-lg);
+            padding: 24px;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 20px;
         }
 
-        .pillar-row {
+        .secret-info {
             display: flex;
             align-items: flex-start;
             gap: 16px;
         }
 
-        .pillar-icon {
-            width: 32px;
-            height: 32px;
-            background: rgba(45, 106, 79, 0.12);
-            border: 1px solid rgba(45, 106, 79, 0.3);
-            color: #4AD693;
+        .secret-icon-box {
+            width: 48px;
+            height: 48px;
+            background: rgba(45, 106, 79, 0.25);
+            border: 1px solid rgba(74, 214, 147, 0.3);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
-            font-weight: 800;
+            font-size: 1.5rem;
             flex-shrink: 0;
-            margin-top: 3px;
         }
 
-        .pillar-content h4 {
+        .secret-text h4 {
             font-family: 'Outfit', sans-serif;
             font-size: 1.15rem;
-            font-weight: 700;
-            color: #FFF;
+            font-weight: 800;
+            color: #FFFFFF;
             margin-bottom: 4px;
         }
 
-        .pillar-content p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
+        .secret-text p {
+            font-size: 0.88rem;
+            color: #D1D1D1;
             line-height: 1.5;
         }
 
-        /* Slide 6 Details Layout */
-        .details-grid {
+        /* Photo Gallery (Mobile 2x2 Grid with Touch Zoom) */
+        .gallery-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px;
-            margin-top: 15px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
         }
 
-        .cohost-panel {
-            background: rgba(24, 22, 19, 0.78);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            backdrop-filter: blur(12px);
-            border-radius: 16px;
-            padding: 30px;
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 170px;
+            border: 1px solid var(--card-border);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 9, 8, 0.9) 0%, transparent 70%);
             display: flex;
-            flex-direction: column;
-            justify-content: center;
+            align-items: flex-end;
+            padding: 10px;
         }
 
-        .cohost-panel h4 {
+        .gallery-caption {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #FFF;
-            margin-bottom: 12px;
-        }
-
-        .cohost-tag {
-            background: rgba(45, 106, 79, 0.12);
-            border: 1px solid rgba(45, 106, 79, 0.25);
-            color: #4AD693;
-            padding: 6px 14px;
-            border-radius: 50px;
             font-size: 0.75rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            align-self: flex-start;
-            margin-bottom: 16px;
+            color: #FFFFFF;
+            line-height: 1.2;
         }
 
-        .logistics-card {
-            background: rgba(24, 22, 19, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+        /* Lightbox Modal (Touch Friendly) */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.94);
             backdrop-filter: blur(12px);
-            border-radius: 16px;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: center;
+            padding: 16px;
         }
 
-        .logistics-list {
-            list-style: none;
+        .lightbox-modal.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 2.2rem;
+            color: #FFF;
+            cursor: pointer;
+        }
+
+        /* Why 10-20 Grid (Mobile) */
+        .reasons-grid {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 14px;
         }
 
-        .logistics-item h5 {
+        .reason-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .reason-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .reason-card h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #FFF;
+            margin-bottom: 6px;
+        }
+
+        .reason-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* FAQ Accordion (Mobile) */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 18px 20px;
             font-family: 'Outfit', sans-serif;
             font-size: 1rem;
             font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 4px;
-        }
-
-        .logistics-item p {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            line-height: 1.4;
-        }
-
-        .rsvp-button {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1rem;
-            font-weight: 800;
-            color: #000;
-            background: var(--primary);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            padding: 12px 28px;
-            border-radius: 50px;
-            text-decoration: none;
-            display: inline-flex;
-            align-self: flex-start;
-            margin-top: 15px;
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
-            transition: var(--transition);
-        }
-
-        .rsvp-button:hover {
-            transform: translateY(-2px);
-            background: #E5C158;
-            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
-        }
-
-        /* Closing Box */
-        .closing-box {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
+            color: #FFFFFF;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            height: 100%;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .faq-toggle {
+            font-size: 1.3rem;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            padding: 0 20px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 18px;
+        }
+
+        /* Closing Section (Mobile) */
+        .closing-section {
+            padding: 60px 0 40px;
+            text-align: center;
         }
 
         .closing-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 3.4rem;
+            font-size: 2rem;
             font-weight: 900;
-            background: linear-gradient(135deg, #FFF 40%, var(--primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 20px;
-            letter-spacing: -1px;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+            line-height: 1.2;
         }
 
-        .closing-cta {
-            font-size: 1.15rem;
+        .closing-desc {
+            font-size: 0.95rem;
+            color: #D1D1D1;
+            margin-bottom: 28px;
             line-height: 1.6;
-            color: #E5E5E5;
-            margin-bottom: 35px;
-            font-weight: 500;
         }
 
-        .contact-pill {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: #000;
-            background: var(--primary);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            padding: 14px 35px;
-            border-radius: 50px;
-            text-decoration: none;
-            display: inline-flex;
+        /* Registration Modal for Step 2 Redirection Notice */
+        .register-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(12px);
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
-            transition: var(--transition);
+            justify-content: center;
+            padding: 18px;
         }
 
-        .contact-pill:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
-            background: #E5C158;
+        .register-modal.active {
+            display: flex;
         }
 
-        /* RESPONSIVE STYLING FOR TABLETS AND MOBILE */
-        @media (max-width: 1024px) {
-            html {
-                scroll-snap-type: none;
-                overflow-y: auto;
-                height: auto;
-            }
-
-            body {
-                height: auto;
-            }
-
-            .slide-page {
-                width: 100vw;
-                height: auto;
-                min-height: 100vh;
-                scroll-snap-align: none;
-                scroll-snap-stop: normal;
-                padding: 40px 24px;
-                overflow: visible;
-                display: flex;
-                flex-direction: column;
-                justify-content: flex-start;
-                gap: 30px;
-            }
-
-            .slide-body {
-                height: auto;
-                display: flex;
-                flex-direction: column;
-                justify-content: flex-start;
-            }
-
-            .slide-title {
-                font-size: 2.2rem;
-            }
-
-            .closing-title {
-                font-size: 2.6rem;
-            }
-
-            /* Invitees Grid (Slide 3) - 2 Columns */
-            .invite-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 16px;
-            }
+        .modal-card {
+            background: #14120E;
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 28px 20px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
         }
 
-        @media (max-width: 768px) {
-            /* General */
-            .slide-page {
-                padding: 35px 20px;
-                gap: 20px;
+        .modal-card-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .modal-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFF;
+            margin-bottom: 10px;
+        }
+
+        .modal-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.55;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 24px 0 100px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* ==========================================================================
+           TABLET ENHANCEMENTS (@media min-width: 640px)
+           ========================================================================== */
+        @media (min-width: 640px) {
+            .container {
+                max-width: 640px;
+                padding-left: 24px;
+                padding-right: 24px;
             }
 
-            /* Cover Slide */
-            .cover-slide {
-                display: flex;
-                flex-direction: column;
-                align-items: stretch;
+            .hero-title {
+                font-size: 2.8rem;
             }
 
-            .cover-left {
-                padding: 30px 10px;
-                height: auto;
-            }
-
-            .cover-right {
-                height: 260px;
-                width: 100%;
-                border-left: none;
-                border-top: 1px solid var(--card-border);
-                padding: 20px 0;
-            }
-
-            .cover-right img {
-                max-width: 80% !important;
-                height: auto !important;
-            }
-
-            .cover-decor {
-                width: 260px;
-                height: 260px;
-            }
-
-            .cover-decor::before {
-                width: 180px;
-                height: 180px;
-            }
-
-            .logo-wordmark {
-                font-size: 1.8rem;
-                margin-bottom: 20px;
-            }
-
-            /* Metrics Grid (Slide 2) */
-            .metrics-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .metric-card {
-                padding: 20px 16px;
-            }
-
-            /* Slide Grid Split (Slide 4 & 5) */
-            .slide-grid-split {
-                grid-template-columns: 1fr;
-                gap: 30px;
-                height: auto;
-            }
-
-            /* Details Grid (Slide 6) */
-            .details-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .cohost-panel, .logistics-card {
-                padding: 20px;
-            }
-
-            /* Button alignments */
-            .rsvp-button, .contact-pill {
-                align-self: center;
-                display: inline-flex;
+            .hero-cta-group {
+                flex-direction: row;
                 justify-content: center;
-                width: 100%;
-                text-align: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: auto;
+            }
+
+            .highlights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item {
+                height: 220px;
+            }
+
+            .gallery-caption {
+                font-size: 0.88rem;
             }
         }
 
-        @media (max-width: 480px) {
-            .invite-grid {
-                grid-template-columns: 1fr;
+        /* ==========================================================================
+           DESKTOP ENHANCEMENTS (@media min-width: 1024px)
+           ========================================================================== */
+        @media (min-width: 1024px) {
+            body {
+                padding-bottom: 0; /* Remove bottom mobile bar space on desktop */
             }
 
-            .slide-title {
-                font-size: 1.8rem;
+            .mobile-bottom-bar {
+                display: none; /* Hide floating bottom bar on desktop */
+            }
+
+            .container {
+                max-width: 1140px;
+            }
+
+            .nav-container {
+                height: 80px;
+            }
+
+            .mobile-menu-btn {
+                display: none; /* Hide hamburger on desktop */
+            }
+
+            .desktop-nav-links {
+                display: flex;
+                align-items: center;
+                gap: 36px;
+                list-style: none;
+            }
+
+            .desktop-nav-links a {
+                color: var(--text-muted);
+                text-decoration: none;
+                font-size: 0.95rem;
+                font-weight: 500;
+                transition: var(--transition);
+            }
+
+            .desktop-nav-links a:hover {
+                color: var(--primary);
+            }
+
+            .header-cta {
+                display: inline-flex !important;
+            }
+
+            section {
+                padding: 90px 0;
+            }
+
+            .hero {
+                padding: 90px 0 60px;
+            }
+
+            .hero-title {
+                font-size: 3.8rem;
+                max-width: 900px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-subtitle {
+                font-size: 1.15rem;
+                max-width: 760px;
+            }
+
+            .highlights-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .concept-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .concept-card {
+                padding: 36px;
+            }
+
+            .topics-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            .secret-banner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 36px;
+            }
+
+            .secret-banner .btn-primary {
+                width: auto;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            .gallery-item {
+                height: 260px;
+            }
+
+            .reasons-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
             }
 
             .closing-title {
-                font-size: 2.2rem;
-            }
-        }
-
-        /* PRINT STYLING - OPTIMIZED FOR LANDSCAPE PDF EXPORT */
-        @page {
-            size: 1200px 675px;
-            margin: 0;
-        }
-
-        @media print {
-            @page {
-                size: 1200px 675px;
-                margin: 0;
-            }
-
-            html,
-            body {
-                width: 1200px !important;
-                height: auto !important;
-                background: #000000 !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-                overflow: visible !important;
-            }
-
-            .ambient-mesh,
-            .pattern-overlay {
-                display: none !important;
-            }
-
-            .slide-page {
-                width: 1200px !important;
-                height: 675px !important;
-                max-width: none !important;
-                max-height: none !important;
-                box-sizing: border-box !important;
-                margin: 0 !important;
-                border: none !important;
-                border-radius: 0 !important;
-                background: #000000 !important;
-                box-shadow: none !important;
-                padding: 50px 60px !important;
-                page-break-after: always !important;
-                break-after: page !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-                overflow: hidden !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
-            }
-
-            .cover-slide {
-                display: grid !important;
-                grid-template-columns: 1.05fr 0.95fr !important;
-                align-items: center !important;
-                padding: 0 !important;
-            }
-
-            .slide-page:last-of-type {
-                page-break-after: avoid !important;
-                break-after: avoid !important;
-            }
-
-            /* Print-Safety overrides for PDF renderer compatibility */
-            .slide-title,
-            .closing-title,
-            .logo-wordmark {
-                background: none !important;
-                -webkit-background-clip: initial !important;
-                background-clip: initial !important;
-                -webkit-text-fill-color: initial !important;
-                color: #FFFFFF !important;
-            }
-
-            .logo-wordmark {
-                color: var(--primary) !important;
-            }
-
-            .cover-badge,
-            .rsvp-button,
-            .contact-pill,
-            .metric-card {
-                box-shadow: none !important;
-            }
-
-            .contact-pill,
-            .rsvp-button {
-                border: 1px solid var(--primary) !important;
+                font-size: 3.2rem;
             }
         }
     </style>
@@ -858,287 +948,452 @@
 
 <body>
 
-    <!-- Ambient Mesh & Pattern -->
+    <!-- Background Layers -->
     <div class="ambient-mesh"></div>
     <div class="pattern-overlay"></div>
 
-    <!-- Slide 1: Cover (Split Visual Layout) -->
-    <div class="slide-page cover-slide">
-        <div class="cover-left">
-            <div class="logo-wordmark">AFRO BUSINESS CLUB</div>
-            <div style="display: flex;"><span class="slide-tag">VIP Executive Invitation</span></div>
-            <h1 class="slide-title" style="margin-top: 12px; margin-bottom: 12px;">VIP E-Commerce
-                Executive Dinner</h1>
-            <p class="slide-desc" style="font-size: 1.05rem; margin-bottom: 24px; color: #E5E5E5;">
-                An intimate, structured dining roundtable connecting Montreal's top e-commerce players and local DTC
-                brand founders.
-            </p>
-            <div class="cover-badge"
-                style="background: var(--secondary); color: #FFF; box-shadow: 0 10px 25px rgba(45, 106, 79, 0.3);">
-                Saturday, August 8th, 2026
-            </div>
-        </div>
-        <div class="cover-right">
-            <div class="cover-decor"></div>
-            <img src="./images/ABC Logo.png" alt="Afro Business Club Logo"
-                style="width: 280px; height: auto; position: relative; z-index: 5; mix-blend-mode: screen;">
-        </div>
-    </div>
+    <!-- Mobile-First Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="brand-logo">
+                <img src="images/ABC Logo.png" alt="Afro Business Club Logo">
+                <span class="brand-text">AFRO BUSINESS CLUB</span>
+            </a>
 
-    <!-- Slide 2: About the Club -->
-    <div class="slide-page">
-        <div class="slide-header">
-            <span class="slide-tag">About the Club</span>
-            <span class="slide-footer-branding">AFRO BUSINESS CLUB</span>
-        </div>
-        <div class="slide-body">
-            <h2 class="slide-title" style="margin-bottom: 12px;">Connecting the Ecosystem</h2>
-            <p class="slide-desc" style="max-width: 980px; font-size: 1.05rem; margin-bottom: 25px; color: #E5E5E5;">
-                The Afro Business Club is Montreal's premier community engineered for Afro-descendant founders,
-                operators, and corporate builders. We design high-energy, high-trust spaces where members connect,
-                exchange insights, and do business together. Our network spans diverse sectors, uniting creative brands
-                with capital and growth partners.
-            </p>
+            <!-- Desktop Links -->
+            <ul class="desktop-nav-links">
+                <li><a href="#concept">Le Concept</a></li>
+                <li><a href="#masterclasses">Masterclasses</a></li>
+                <li><a href="#galerie">Retour en images</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
 
-            <div class="metrics-grid">
-                <div class="metric-card gold img-members">
-                    <div class="metric-icon">👥</div>
-                    <div class="metric-label">1,000+ Members</div>
-                    <div class="metric-desc">A rapidly expanding community of verified DTC founders, agency owners,
-                        corporate executives, and creative operators.</div>
-                </div>
-                <div class="metric-card green img-events">
-                    <div class="metric-icon">🍷</div>
-                    <div class="metric-label">10+ Events Hosted</div>
-                    <div class="metric-desc">Curating various high-impact formats—including business mixers, real estate
-                        panels, educational seminars, private dinners, and outdoor networking.</div>
-                </div>
-                <div class="metric-card terracotta img-guests">
-                    <div class="metric-icon">📈</div>
-                    <div class="metric-label">100+ Guests Per Event</div>
-                    <div class="metric-desc">Consistently packed venues filled with high-energy connections,
-                        collaborative peer exchange, and real commercial intent.</div>
-                </div>
-            </div>
-        </div>
-    </div>
+            <!-- Header CTA (Desktop) -->
+            <a href="candidature.html" class="btn-primary header-cta" style="display: none; width: auto; font-size: 0.9rem; padding: 10px 22px;">
+                <span>Postuler au Dîner</span>
+                <span class="arrow">→</span>
+            </a>
 
-    <!-- Slide 3: Target Invitees -->
-    <div class="slide-page">
-        <div class="slide-header">
-            <span class="slide-tag">Vetted Guest Target Profile</span>
-            <span class="slide-footer-branding">AFRO BUSINESS CLUB</span>
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-menu-btn" onclick="toggleMobileDrawer()" aria-label="Menu Mobile">
+                ☰
+            </button>
         </div>
-        <div class="slide-body">
-            <h2 class="slide-title" style="margin-bottom: 8px;">Montreal DTC Brand Invitees</h2>
-            <p class="slide-desc" style="margin-bottom: 15px;">
-                We hand-pick our guest list to ensure a peer-level room of Montreal's leading Black-owned e-commerce
-                brands:
-            </p>
 
-            <div class="invite-grid">
-                <div class="invite-card">
-                    <div class="invite-name">Apprenti Ôr'ganik</div>
-                    <div class="invite-desc">Therapeutic organic skincare and luxury body care brand with national
-                        retail presence.</div>
-                </div>
-                <div class="invite-card">
-                    <div class="invite-name">BAIN</div>
-                    <div class="invite-desc">Design house creating minimalist, premium unisex nylon and leather bags.
-                    </div>
-                </div>
-                <div class="invite-card">
-                    <div class="invite-name">Missiris</div>
-                    <div class="invite-desc">Handcrafted luxury bags and premium leather travel accessories.</div>
-                </div>
-                <div class="invite-card">
-                    <div class="invite-name">Ophair</div>
-                    <div class="invite-desc">Luxury hair extensions and premium styled wigs DTC brand.</div>
-                </div>
-                <div class="invite-card">
-                    <div class="invite-name">Royalty Naturals</div>
-                    <div class="invite-desc">Organic, plant-based hair and scalp care systems selling globally online.
-                    </div>
-                </div>
-                <div class="invite-card">
-                    <div class="invite-name">Batik Boutik</div>
-                    <div class="invite-desc">West African textile-inspired ethical apparel and lifestyle brand.</div>
-                </div>
-                <div class="invite-card">
-                    <div class="invite-name">MAS Montréal</div>
-                    <div class="invite-desc">Inclusive, sustainable apparel utilizing bamboo and local deadstock
-                        fabrics.</div>
-                </div>
-                <div class="invite-card">
-                    <div class="invite-name">Inhairitance</div>
-                    <div class="invite-desc">Premium curly hair care manufacturer and large-scale e-commerce operator.
-                    </div>
-                </div>
-            </div>
+        <!-- Mobile Nav Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer">
+            <ul class="mobile-nav-links">
+                <li><a href="#concept" onclick="toggleMobileDrawer()">Le Concept</a></li>
+                <li><a href="#masterclasses" onclick="toggleMobileDrawer()">Masterclasses</a></li>
+                <li><a href="#galerie" onclick="toggleMobileDrawer()">Retour en images</a></li>
+                <li><a href="#faq" onclick="toggleMobileDrawer()">FAQ</a></li>
+            </ul>
+            <a href="candidature.html" class="btn-primary" onclick="toggleMobileDrawer()">
+                <span>Postuler au Dîner (10-20 Places)</span>
+                <span class="arrow">→</span>
+            </a>
         </div>
-    </div>
+    </header>
 
-    <!-- Slide 4: Topic Context -->
-    <div class="slide-page">
-        <div class="slide-header">
-            <span class="slide-tag">Market Challenge</span>
-            <span class="slide-footer-branding">AFRO BUSINESS CLUB</span>
-        </div>
-        <div class="slide-body">
-            <div class="slide-grid-split">
-                <div>
-                    <h2 class="slide-title">The Traffic & Scaling Challenge</h2>
-                    <p class="slide-desc" style="margin-bottom: 0;">
-                        With paid acquisition costs rising across Meta, Google, and TikTok, scaling an e-commerce brand
-                        requires more than just launching ads. Founders must optimize traffic funnels, protect margins,
-                        and establish precise data attribution. This dinner is structured to swap actual case studies
-                        and raw data on what works.
-                    </p>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 20px;">
-                    <div
-                        style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--card-border); border-radius: 14px; padding: 20px; display: flex; align-items: center; gap: 20px;">
-                        <div
-                            style="font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1;">
-                            CAC</div>
-                        <div>
-                            <h4
-                                style="font-family: 'Outfit', sans-serif; font-size: 1rem; color: #FFF; margin-bottom: 2px;">
-                                Rising Acquisition Costs</h4>
-                            <p style="font-size: 0.8rem; color: var(--text-muted);">How top brands are balancing paid
-                                media budgets while maintaining net profitability.</p>
-                        </div>
-                    </div>
-                    <div
-                        style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--card-border); border-radius: 14px; padding: 20px; display: flex; align-items: center; gap: 20px;">
-                        <div
-                            style="font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1;">
-                            CRO</div>
-                        <div>
-                            <h4
-                                style="font-family: 'Outfit', sans-serif; font-size: 1rem; color: #FFF; margin-bottom: 2px;">
-                                Funnel Inefficiencies</h4>
-                            <p style="font-size: 0.8rem; color: var(--text-muted);">Unpacking layout design, mobile
-                                checkouts, and landing pages that convert traffic at 3%+. </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Main Content -->
+    <main>
 
-    <!-- Slide 5: Theme & Discussion Topics -->
-    <div class="slide-page blurred-bg-slide">
-        <div class="slide-header">
-            <span class="slide-tag">Dinner Theme</span>
-            <span class="slide-footer-branding">AFRO BUSINESS CLUB</span>
-        </div>
-        <div class="slide-body">
-            <div class="slide-grid-split">
-                <div>
-                    <h2 class="slide-title">Optimizing Online Traffic & Scaling Ads</h2>
-                    <p class="slide-desc" style="margin-bottom: 0;">
-                        Our discussion gathers founders and growth partners to address multi-channel scaling. We bypass
-                        basic marketing concepts to discuss actual attribution structures, ad spend optimization, and
-                        conversion margins.
-                    </p>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div style="display: flex; justify-content: center;">
+                    <span class="section-badge">
+                        <span>✨</span> 10 à 20 Entrepreneurs • Sélection par Niveau
+                    </span>
                 </div>
-                <div>
-                    <ul class="pillars-list">
-                        <li class="pillar-row">
-                            <div class="pillar-icon">✓</div>
-                            <div class="pillar-content">
-                                <h4>Scaling Ads with Profitability</h4>
-                                <p>Managing paid budgets across channels while keeping blended customer acquisition
-                                    costs (CAC) sustainable.</p>
-                            </div>
-                        </li>
-                        <li class="pillar-row">
-                            <div class="pillar-icon">✓</div>
-                            <div class="pillar-content">
-                                <h4>Conversion Rate Optimization (CRO)</h4>
-                                <p>Tweaking landing pages, hooks, and checkout funnels to maximize average order value
-                                    (AOV).</p>
-                            </div>
-                        </li>
-                        <li class="pillar-row">
-                            <div class="pillar-icon">✓</div>
-                            <div class="pillar-content">
-                                <h4>Ad Attribution & Sourcing</h4>
-                                <p>Structuring pixel tracking and first-party attribution data to confidently scale
-                                    marketing budgets.</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Slide 6: Logistics & RSVP -->
-    <div class="slide-page">
-        <div class="slide-header">
-            <span class="slide-tag">Next private event</span>
-            <span class="slide-footer-branding">AFRO BUSINESS CLUB</span>
-        </div>
-        <div class="slide-body">
-            <div class="details-grid">
+                <h1 class="hero-title">
+                    10 à 20 Entrepreneurs.<br>Un Dîner. Une Masterclass.
+                </h1>
 
-                <div class="cohost-panel">
-                    <span class="cohost-tag">Private Dining</span>
-                    <h4>A Curated Culinary Experience</h4>
-                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">
-                        To facilitate deep connection and collaborative discussions, we limit attendance strictly to 20
-                        vetted e-commerce operators. The evening features a premium multi-course tasting menu paired
-                        with curated drinks.
-                    </p>
-                    <a href="mailto:kevin@afrobusinessclub.com?subject=RSVP:%20VIP%20E-Commerce%20Dinner"
-                        class="rsvp-button">
-                        Confirm RSVP via Email
+                <p class="hero-subtitle">
+                    Échanges sans filtre entre fondateurs et dirigeants de même calibre.
+                </p>
+
+                <!-- CTA Position 1: Hero Main CTA -->
+                <div class="hero-cta-group">
+                    <a href="candidature.html" class="btn-primary">
+                        <span>Postuler au Dîner</span>
+                        <span class="arrow">→</span>
                     </a>
                 </div>
 
-                <div class="logistics-card">
-                    <ul class="logistics-list">
-                        <li class="logistics-item">
-                            <h5>📅 Date</h5>
-                            <p>Saturday, August 8th, 2026</p>
-                        </li>
-                        <li class="logistics-item">
-                            <h5>⏰ Time</h5>
-                            <p>7:00 PM - 10:00 PM</p>
-                        </li>
-                        <li class="logistics-item">
-                            <h5>📍 Location</h5>
-                            <p>Premium Private Dining Room | Montreal, QC (Shared upon RSVP confirmation)</p>
-                        </li>
-                    </ul>
+                <!-- Sleek Highlights Strip -->
+                <div class="highlights-grid">
+                    <div class="highlight-pill">
+                        <div class="highlight-icon">🍷</div>
+                        <div class="highlight-text">
+                            <h4>Dîner Privé</h4>
+                            <p>Cadre d'exception</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-pill">
+                        <div class="highlight-icon">🎓</div>
+                        <div class="highlight-text">
+                            <h4>Masterclass</h4>
+                            <p>Stratégies concrètes</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-pill">
+                        <div class="highlight-icon">👥</div>
+                        <div class="highlight-text">
+                            <h4>10-20 Places</h4>
+                            <p>Groupe restreint</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-pill">
+                        <div class="highlight-icon">🤝</div>
+                        <div class="highlight-text">
+                            <h4>Pairs de votre niveau</h4>
+                            <p>Échanges d'égal à égal</p>
+                        </div>
+                    </div>
                 </div>
 
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Slide 7: Closing & Thank You -->
-    <div class="slide-page">
-        <div class="slide-header">
-            <span class="slide-tag">Join Us</span>
-            <span class="slide-footer-branding">AFRO BUSINESS CLUB</span>
-        </div>
-        <div class="slide-body">
-            <div class="closing-box">
-                <h2 class="closing-title">See You There</h2>
-                <p class="closing-cta">
-                    We look forward to hosting you for an exceptional evening of e-commerce strategy, curated dining,
-                    and high-energy connections.
-                </p>
-                <a href="mailto:kevin@afrobusinessclub.com" class="contact-pill">
-                    ✉ Contact: kevin@afrobusinessclub.com
-                </a>
+        <!-- Concept Section -->
+        <section id="concept">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Le Format Exclusif</span>
+                    <h2 class="section-title">Une Expérience Immersive en Deux Temps</h2>
+                    <p class="section-desc">
+                        Fini les événements généralistes bruyants : nous créons un environnement privilégié propice aux discussions vraies et à l'apprentissage de haut niveau.
+                    </p>
+                </div>
+
+                <div class="concept-grid">
+                    <!-- Temps 1 -->
+                    <div class="concept-card">
+                        <div class="concept-number">01</div>
+                        <h3>Le Dîner d'Élite</h3>
+                        <p>
+                            Un repas gastronomique d'exception dans un salon privé haut de gamme. Autour de la table,
+                            10 à 20 entrepreneurs sélectionnés pour partager leurs visions, leurs succès et leurs enjeux
+                            dans une atmosphère chaleureuse.
+                        </p>
+                        <ul class="concept-features">
+                            <li><span>✓</span> Connexions directes entre fondateurs & dirigeants</li>
+                            <li><span>✓</span> Échanges authentiques sans langue de bois</li>
+                            <li><span>✓</span> Confidentialité garantie</li>
+                        </ul>
+                    </div>
+
+                    <!-- Temps 2 -->
+                    <div class="concept-card">
+                        <div class="concept-number">02</div>
+                        <h3>La Masterclass d'Élite</h3>
+                        <p>
+                            Directement associée au dîner, une session d'apprentissage intense dispensée par un expert
+                            reconnu ou un entrepreneur chevronné. Un format concrètement axé sur les résultats, suivi d'une
+                            session Q&R sans tabou.
+                        </p>
+                        <ul class="concept-features">
+                            <li><span>✓</span> Stratégies directement applicables à votre business</li>
+                            <li><span>✓</span> Données réelles, métriques et études de cas</li>
+                            <li><span>✓</span> Débat et résolution de problèmes en direct</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CTA Position 2: Concept CTA -->
+                <div style="text-align: center; margin-top: 32px;">
+                    <a href="candidature.html" class="btn-primary">
+                        <span>Rejoindre la Prochaine Édition</span>
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
             </div>
+        </section>
+
+        <!-- Masterclass Topics Section -->
+        <section id="masterclasses" style="background: rgba(255, 255, 255, 0.01);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Diversité des Sujets</span>
+                    <h2 class="section-title">Des Masterclasses Thématiques à Forte Valeur</h2>
+                    <p class="section-desc">
+                        Chaque édition aborde une thématique clé pour accélérer la croissance de votre entreprise. Voici
+                        quelques exemples de sujets traités lors de nos sessions.
+                    </p>
+                </div>
+
+                <div class="topics-grid">
+                    <div class="topic-card">
+                        <div class="topic-icon">🚀</div>
+                        <h4>Scale avec les Réseaux Sociaux</h4>
+                        <p>Stratégies de contenu virales, création de communauté engagée et conversion en clients fidèles.</p>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-icon">🎯</div>
+                        <h4>Configuration & Gestion des OKR</h4>
+                        <p>Aligner vos équipes, définir des objectifs ambitieux et piloter l'exécution stratégique.</p>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-icon">📈</div>
+                        <h4>Scaling d'Annonces Publicitaires</h4>
+                        <p>Optimisation des budgets Meta, Google & TikTok Ads, maîtrise du CAC et maximisation de la LTV.</p>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-icon">💼</div>
+                        <h4>Optimisation des Marges & Funnels</h4>
+                        <p>Structure des coûts, conversion de landing page et automatisation pour accroître la rentabilité.</p>
+                    </div>
+                </div>
+
+                <!-- Next Edition Topic Banner -->
+                <div class="secret-banner">
+                    <div class="secret-info">
+                        <div class="secret-icon-box">🚀</div>
+                        <div class="secret-text">
+                            <h4>Prochain Dîner : Scaling Ads & Social Media</h4>
+                            <p>
+                                Lors de cette édition, nous aborderons les stratégies concrètes d'acquisition payante (Meta & Google Ads) et de croissance sur les réseaux sociaux. 20 places disponibles.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CTA Position 3: Next Topic CTA -->
+                    <a href="candidature.html" class="btn-primary">
+                        <span>Postuler pour Réserver Votre Place</span>
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Past Dinners Gallery Section -->
+        <section id="galerie">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Retour en Images</span>
+                    <h2 class="section-title">Aperçu des Derniers Dîners</h2>
+                    <p class="section-desc">
+                        Découvrez l'atmosphère unique, conviviale et inspirante qui règne lors de nos rendez-vous entre entrepreneurs.
+                    </p>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('images/dinner1.png', 'Dîner privé & Échanges stratégiques entre fondateurs')">
+                        <img src="images/dinner1.png" alt="Dîner d'entrepreneurs Afro Business Club">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Dîner Privé & Échanges Strategiques</div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openLightbox('images/dinner2.png', 'Ambiance conviviale & Masterclass d’exception')">
+                        <img src="images/dinner2.png" alt="Masterclass et dîner Afro Business Club">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Ambiance Privilégiée & Directe</div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openLightbox('images/dinner3.png', 'Réseautage à forte valeur ajoutée')">
+                        <img src="images/dinner3.png" alt="Membres au dîner Afro Business Club">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Synergies & Réseau d'Élite</div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openLightbox('images/dinner4.png', 'Masterclass thématique & Partage d’expérience')">
+                        <img src="images/dinner4.png" alt="Masterclass et échanges entre entrepreneurs Afro Business Club">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Masterclass & Échanges Directs</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Why 10-20 Seats Section -->
+        <section style="background: rgba(255, 255, 255, 0.01);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Format Restreint</span>
+                    <h2 class="section-title">Pourquoi Seulement 10 à 20 Places ?</h2>
+                    <p class="section-desc">
+                        L'exclusivité est au cœur du concept. Limiter le nombre d'invités garantit une expérience transformationnelle pour chaque participant.
+                    </p>
+                </div>
+
+                <div class="reasons-grid">
+                    <div class="reason-card">
+                        <div class="reason-icon">💬</div>
+                        <h4>Temps de Parole & Valeur</h4>
+                        <p>Autour d'une petite table, chacun a l'opportunité de s'exprimer, de poser ses questions et d'obtenir des conseils sur-mesure.</p>
+                    </div>
+
+                    <div class="reason-card">
+                        <div class="reason-icon">🛡️</div>
+                        <h4>Confidentialité Absolue</h4>
+                        <p>Un climat de confiance qui permet d'aborder les vrais chiffres, les blocages et les leviers confidentiels sans filtre.</p>
+                    </div>
+
+                    <div class="reason-card">
+                        <div class="reason-icon">⚡</div>
+                        <h4>Synergies Immédiates</h4>
+                        <p>Chaque participant est sélectionné afin de créer des ponts commerciaux et des partenariats naturels au sein du groupe.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Questions Fréquentes</span>
+                    <h2 class="section-title">Foire Aux Questions</h2>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item active">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Comment sont sélectionnés les 10 à 20 entrepreneurs ?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Nous examinons chaque demande d'invitation avec attention pour valider l'alignement du profil, la maturité du projet et la pertinence des échanges par rapport à la thématique abordée.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Quel est le thème de la prochaine édition ?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            La prochaine Masterclass est dédiée au <strong>Scaling Ads & Social Media Growth</strong>. Chaque édition traite d'un sujet unique et concret pour accélérer votre entreprise.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Quel est le déroulé d'une soirée ?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Accueil & cocktail de bienvenue (30 min), suivi du dîner gastronomique en 3 services (1h30), puis de la Masterclass thématique et session Q&R (1h).
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Puis-je venir accompagné(e) ?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Afin de respecter la limite stricte de 10 à 20 places et de garantir la qualité de la table, chaque participant doit faire l'objet d'une candidature individuelle.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Callout Section -->
+        <section class="closing-section">
+            <div class="container">
+                <div class="closing-box">
+                    <span class="section-badge">Rejoignez la Table</span>
+                    <h2 class="closing-title">Prêt à Participer au Prochain Dîner ?</h2>
+                    <p class="closing-desc">
+                        Les places sont strictement limitées à 20 participants par édition. Demandez votre invitation dès
+                        maintenant pour accéder à la seconde étape du funnel et découvrir le thème de la prochaine édition.
+                    </p>
+
+                    <!-- CTA Position 4: Closing Section CTA -->
+                    <a href="candidature.html" class="btn-primary">
+                        <span>Postuler & Accéder à l'Étape 2</span>
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Persistent Floating Bottom Bar for Mobile -->
+    <div class="mobile-bottom-bar">
+        <div class="bottom-bar-info">
+            <span class="bottom-bar-title">Dîner & Masterclass</span>
+            <span class="bottom-bar-sub">10 à 20 Places Maximum</span>
         </div>
+        <!-- CTA Position 5: Persistent Mobile Bottom Bar CTA -->
+        <a href="candidature.html" class="btn-primary">
+            <span>Postuler →</span>
+        </a>
     </div>
 
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Afro Business Club. Tous droits réservés. • Concept Dîner & Masterclass Privée.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox-modal" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" class="lightbox-content" src="" alt="Agrandissement image">
+    </div>
+
+    <!-- Interactive Mobile Scripts -->
+    <script>
+        // Mobile Drawer Toggle
+        function toggleMobileDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            drawer.classList.toggle('active');
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Lightbox Functions
+        function openLightbox(src, caption) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightboxImg.alt = caption || 'Photo du dîner';
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Close lightbox on Escape key
+        window.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
 </body>
 
 </html>
