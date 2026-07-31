@@ -275,7 +275,7 @@
                 <span class="step-badge">Étape 2 du Funnel • Candidature Privée</span>
                 <h1>Demande d'Invitation au Dîner</h1>
                 <p>
-                    Complétez le formulaire ci-dessous pour soumettre votre candidature à la Masterclass <strong>Scaling Ads & Social Media Growth</strong>. Dès validation, votre confirmation et les accès vous seront transmis par courriel.
+                    Complétez le formulaire ci-dessous pour soumettre votre candidature. Dès validation de votre profil, vos détails d'accès et votre invitation vous seront transmis.
                 </p>
 
                 <form id="step2-form" onsubmit="submitForm(event)">
@@ -293,13 +293,13 @@
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="email">Adresse E-mail professionnelle *</label>
+                            <label for="email">Adresse E-mail *</label>
                             <input type="email" id="email" required placeholder="alex@entreprise.com">
                         </div>
 
                         <div class="form-group">
                             <label for="phone">Téléphone / WhatsApp *</label>
-                            <input type="tel" id="phone" required placeholder="+33 6 12 34 56 78">
+                            <input type="tel" id="phone" required placeholder="(514) 123-4567">
                         </div>
                     </div>
 
@@ -321,12 +321,12 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="goal">Quel défi ou sujet aimeriez-vous aborder lors de la Masterclass ?</label>
-                        <textarea id="goal" rows="4" placeholder="Ex: Stratégies d'acquisition publicitaires, structuration des OKR..."></textarea>
+                        <label for="businessDescription">Décrivez brièvement ce que fait votre entreprise *</label>
+                        <textarea id="businessDescription" rows="4" required placeholder="Ex: Marque DTC de soins capillaires naturels, marque de prêt-à-porter écoresponsable, agence de services..."></textarea>
                     </div>
 
                     <button type="submit" class="btn-submit">
-                        Soumettre ma Candidature (Étape 2) →
+                        Soumettre
                     </button>
                 </form>
             </div>
@@ -337,7 +337,7 @@
                 <h2>Candidature Enregistrée !</h2>
                 <p>
                     Merci pour votre intérêt. Votre profil est en cours d'évaluation par l'équipe Afro Business Club.<br><br>
-                    <strong>Votre confirmation pour la Masterclass Scaling Ads & Social Media vous sera envoyée par courriel sous 48 heures.</strong>
+                    <strong>Votre confirmation vous sera envoyée par courriel sous 48 heures.</strong>
                 </p>
                 <a href="index.html" class="back-link">← Retourner à la présentation du concept</a>
             </div>
@@ -349,10 +349,44 @@
     </footer>
 
     <script>
-        function submitForm(e) {
+        // URL Webhook GoHighLevel (Inbound Webhook)
+        const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/GMPAvtr8yDaqTNPKmQxN/webhook-trigger/524a65d5-f450-46e1-9e40-447367d9a8f2";
+
+        async function submitForm(e) {
             e.preventDefault();
-            document.getElementById('form-content').style.display = 'none';
-            document.getElementById('success-message').style.display = 'block';
+
+            const submitBtn = document.querySelector('.btn-submit');
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Traitement...";
+
+            const payload = {
+                firstName: document.getElementById('firstname').value,
+                lastName: document.getElementById('lastname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                companyName: document.getElementById('company').value,
+                revenueTier: document.getElementById('revenue').value,
+                businessDescription: document.getElementById('businessDescription').value,
+                source: "Dinner Landing Page - Funnel Step 2",
+                submittedAt: new Date().toISOString()
+            };
+
+            // Envoi des données vers GoHighLevel en arrière-plan
+            if (GHL_WEBHOOK_URL && !GHL_WEBHOOK_URL.includes("YOUR_GHL_")) {
+                try {
+                    await fetch(GHL_WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) {
+                    console.warn("GHL Webhook submission warning:", err);
+                }
+            }
+
+            // Redirection vers l'Étape 3 (checkout.html) avec le niveau du candidat
+            const selectedLevel = payload.revenueTier;
+            window.location.href = `checkout.html?level=${encodeURIComponent(selectedLevel)}`;
         }
     </script>
 </body>
