@@ -402,17 +402,11 @@
                 }
             }
 
-            // Déclenchement de l'événement Meta Pixel 'Lead' propre avec content_name & Advanced Matching
+            // Déclenchement propre et minimaliste de l'événement Meta Pixel 'Lead'
             if (typeof fbq === 'function') {
                 fbq('track', 'Lead', {
                     content_name: 'Candidature Dîner & Masterclass'
-                }, {
-                    em: payload.email.toLowerCase().trim(),
-                    ph: payload.phone.replace(/[^0-9]/g, ''),
-                    fn: payload.firstName.toLowerCase().trim(),
-                    ln: payload.lastName.toLowerCase().trim()
                 });
-
                 fbq('track', 'AddToCart', { value: 100.00, currency: 'CAD' });
             }
 
