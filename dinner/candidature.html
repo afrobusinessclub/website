@@ -402,15 +402,10 @@
                 }
             }
 
-            // Déclenchement de l'événement Meta Pixel 'Lead' enrichi avec les détails du candidat & Advanced Matching
+            // Déclenchement de l'événement Meta Pixel 'Lead' propre avec content_name & Advanced Matching
             if (typeof fbq === 'function') {
                 fbq('track', 'Lead', {
-                    content_name: 'Candidature Dîner & Masterclass',
-                    content_category: 'Executive Event',
-                    value: 100.00,
-                    currency: 'CAD',
-                    company_name: payload.companyName,
-                    revenue_tier: payload.revenueTier
+                    content_name: 'Candidature Dîner & Masterclass'
                 }, {
                     em: payload.email.toLowerCase().trim(),
                     ph: payload.phone.replace(/[^0-9]/g, ''),
