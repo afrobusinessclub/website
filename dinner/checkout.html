@@ -320,20 +320,28 @@
     <main class="container">
         <div class="checkout-card">
             <div style="display: flex; justify-content: center; margin-bottom: 20px;">
-                <span class="badge-step" style="background: rgba(224, 122, 95, 0.2); border-color: rgba(224, 122, 95, 0.4); color: #E07A5F; margin-bottom: 0;">
-                    🔒 Édition du 13 Août : COMPLET (Sold Out)
-                </span>
+                <span class="badge-step" style="margin-bottom: 0;">Étape 3 • Confirmation & Accès Privé</span>
             </div>
 
-            <!-- Sold Out Callout Banner -->
-            <div style="background: linear-gradient(135deg, rgba(224, 122, 95, 0.15) 0%, rgba(212, 175, 55, 0.1) 100%); border: 1px solid rgba(224, 122, 95, 0.35); border-radius: var(--radius-md); padding: 22px 20px; text-align: center; margin-bottom: 24px;">
-                <div style="font-size: 2rem; margin-bottom: 8px;">🎟️</div>
-                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 800; color: #FFF; margin-bottom: 8px;">
-                    L'édition du 13 Août est 100% Complète
-                </h3>
-                <p style="font-size: 0.92rem; color: #E0E0E0; line-height: 1.55; max-width: 520px; margin: 0 auto;">
-                    Votre candidature a été <strong>enregistrée en priorité pour l'édition du Jeudi 3 Septembre 2026</strong>.<br>Vous recevrez un message (SMS & Courriel) dès l'ouverture officielle des réservations !
-                </p>
+            <!-- Stripe Payment Container (Sept 3rd Edition) -->
+            <div class="stripe-container">
+                <div class="stripe-wrapper">
+                    <span class="stripe-wrapper-title">🔒 Réservation & Paiement Sécurisé</span>
+                    <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+                    <stripe-buy-button
+                      buy-button-id="buy_btn_1U4NNi1OuiNiUxpTD3uln9Xd"
+                      publishable-key="pk_live_51TUSpi1OuiNiUxpTtdksfAm7uLfghUoUa9veNfPGZ3nJNyY1DCxM1W0ThPYPBSO3pf7HSNW3zgj1CjE16O69cyya00m4FWMOCC">
+                    </stripe-buy-button>
+                </div>
+            </div>
+
+            <!-- Flat Price Banner ($100 includes dinner & drinks) -->
+            <div class="price-box">
+                <div class="price-details">
+                    <h4>Pass Général Privé</h4>
+                    <p>✨ Inclut le Dîner Gastronomique & les Boissons</p>
+                </div>
+                <div class="price-amount">$100</div>
             </div>
 
             <!-- Row Layout: Next Edition Details (Sept 3rd) -->
@@ -361,12 +369,6 @@
                         <p>Restaurant<br>Le Cauris</p>
                     </div>
                 </div>
-            </div>
-
-            <div style="text-align: center; margin-top: 20px;">
-                <a href="index.html" class="btn-home" style="width: 100%; display: inline-flex; justify-content: center; padding: 16px;">
-                    ✓ Candidature Enregistrée pour le 3 Septembre
-                </a>
             </div>
 
             <!-- Testimonial Proof Snippet -->
