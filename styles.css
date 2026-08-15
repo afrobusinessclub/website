@@ -709,6 +709,70 @@ section,
     resize: vertical;
 }
 
+/* Dynamic Profile Selection Grid */
+.profile-toggle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.profile-option-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1.5px solid var(--border-glass);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.profile-option-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(212, 175, 55, 0.35);
+}
+
+.profile-option-card.active {
+    background: rgba(212, 175, 55, 0.12);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.18);
+}
+
+.profile-option-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.profile-option-text strong {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.925rem;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.profile-option-text span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 640px) {
+    .profile-toggle-grid,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 
 /* Timeline structure */

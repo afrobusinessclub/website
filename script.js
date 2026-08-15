@@ -350,3 +350,127 @@ function setVideoPausedState(container, overlay, playIcon) {
         overlay.style.backgroundColor = "rgba(5, 5, 5, 0.4)";
     }
 }
+
+/* ==========================================
+   DYNAMIC ECOSYSTEM APPLICATION FORM (GHL)
+   ========================================== */
+let selectedProfileType = 'entrepreneur';
+
+window.selectProfileType = function(type) {
+    selectedProfileType = type;
+    const cardEntrepreneur = document.getElementById('profile-card-entrepreneur');
+    const cardProfessional = document.getElementById('profile-card-professional');
+    const blockEntrepreneur = document.getElementById('block-entrepreneur-fields');
+    const blockProfessional = document.getElementById('block-professional-fields');
+
+    if (!cardEntrepreneur || !cardProfessional || !blockEntrepreneur || !blockProfessional) return;
+
+    if (type === 'entrepreneur') {
+        cardEntrepreneur.classList.add('active');
+        cardProfessional.classList.remove('active');
+        blockEntrepreneur.style.display = 'block';
+        blockProfessional.style.display = 'none';
+
+        // Update inputs required attribute
+        document.getElementById('app_company')?.setAttribute('required', 'required');
+        document.getElementById('app_industry')?.setAttribute('required', 'required');
+        document.getElementById('app_revenue')?.setAttribute('required', 'required');
+        document.getElementById('app_website')?.setAttribute('required', 'required');
+
+        document.getElementById('app_job_title')?.removeAttribute('required');
+        document.getElementById('app_company_org')?.removeAttribute('required');
+        document.getElementById('app_linkedin')?.removeAttribute('required');
+    } else {
+        cardProfessional.classList.add('active');
+        cardEntrepreneur.classList.remove('active');
+        blockEntrepreneur.style.display = 'none';
+        blockProfessional.style.display = 'block';
+
+        // Update inputs required attribute
+        document.getElementById('app_company')?.removeAttribute('required');
+        document.getElementById('app_industry')?.removeAttribute('required');
+        document.getElementById('app_revenue')?.removeAttribute('required');
+        document.getElementById('app_website')?.removeAttribute('required');
+
+        document.getElementById('app_job_title')?.setAttribute('required', 'required');
+        document.getElementById('app_company_org')?.setAttribute('required', 'required');
+        document.getElementById('app_linkedin')?.setAttribute('required', 'required');
+    }
+};
+
+// Global Webhook URL (To be set when provided by user)
+window.GHL_ECOSYSTEM_WEBHOOK_URL = "";
+
+window.submitEcosystemForm = async function(event) {
+    event.preventDefault();
+    const btn = document.getElementById('app-submit-btn');
+    const feedback = document.getElementById('app-form-feedback');
+
+    if (btn) btn.disabled = true;
+    if (btn) btn.innerHTML = '<span>Transmission de votre candidature...</span>';
+    if (feedback) feedback.style.display = 'none';
+
+    const payload = {
+        first_name: document.getElementById('app_firstname')?.value.trim() || '',
+        last_name: document.getElementById('app_lastname')?.value.trim() || '',
+        email: document.getElementById('app_email')?.value.trim() || '',
+        phone: document.getElementById('app_phone')?.value.trim() || '',
+        profile_type: selectedProfileType === 'entrepreneur' ? 'Entrepreneur / Fondateur' : 'Professionnel / Cadre',
+        
+        // Entrepreneur Fields
+        company_name: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_company')?.value.trim() || '') : '',
+        industry: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_industry')?.value.trim() || '') : '',
+        revenue_range: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_revenue')?.value || '') : '',
+        website_social: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_website')?.value.trim() || '') : '',
+
+        // Professional Fields
+        job_title: selectedProfileType === 'professional' ? (document.getElementById('app_job_title')?.value.trim() || '') : '',
+        company_org: selectedProfileType === 'professional' ? (document.getElementById('app_company_org')?.value.trim() || '') : '',
+        linkedin: selectedProfileType === 'professional' ? (document.getElementById('app_linkedin')?.value.trim() || '') : '',
+        
+        source: 'Formulaire Candidature Écosystème',
+        submitted_at: new Date().toISOString()
+    };
+
+    // Meta Pixel Lead tracking
+    if (window.fbq) {
+        window.fbq('track', 'Lead', {
+            content_name: 'Candidature Écosystème ABC',
+            user_type: payload.profile_type
+        });
+    }
+
+    try {
+        if (window.GHL_ECOSYSTEM_WEBHOOK_URL) {
+            await fetch(window.GHL_ECOSYSTEM_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        }
+
+        if (feedback) {
+            feedback.style.display = 'block';
+            feedback.style.background = 'rgba(45, 106, 79, 0.2)';
+            feedback.style.border = '1px solid rgba(45, 106, 79, 0.5)';
+            feedback.style.color = '#52B788';
+            feedback.innerHTML = '✓ Votre candidature a été soumise avec succès ! Notre équipe vous recontactera sous peu.';
+        }
+
+        document.getElementById('ecosystem-application-form')?.reset();
+        if (btn) btn.innerHTML = '<span>Candidature Transmise !</span>';
+    } catch (err) {
+        console.error('Submission error:', err);
+        if (feedback) {
+            feedback.style.display = 'block';
+            feedback.style.background = 'rgba(239, 68, 68, 0.2)';
+            feedback.style.border = '1px solid rgba(239, 68, 68, 0.5)';
+            feedback.style.color = '#EF4444';
+            feedback.innerHTML = 'Une erreur est survenue lors de l’envoi. Veuillez réessayer.';
+        }
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<span>Soumettre ma Candidature</span><span class="arrow">→</span>';
+        }
+    }
+};

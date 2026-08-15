@@ -23,12 +23,6 @@
 
     <!-- Custom Redesigned Premium CSS -->
     <link rel="stylesheet" href="styles.css">
-
-    <!-- Klaviyo Onsite SDK -->
-    <script async type='text/javascript' src='https://static.klaviyo.com/onsite/js/TQaw94/klaviyo.js?company_id=TQaw94'></script>
-    <script type="text/javascript"> 
-    //Initialize Klaviyo object on page load
-    !function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}(); </script>
     
     <!-- Facebook Pixel Code -->
     <script>
@@ -391,21 +385,122 @@
         </section>
 
 
-        <!-- Application Form Section -->
-        <section id="reserve" class="section-padding" style="background: rgba(5, 5, 5, 0.4); border-top: 1px solid var(--border-glass);">
-            <div class="container">
-                <div class="form-stage-card glass-card text-center">
-                    <div class="badge">
-                        <span class="badge-dot"></span> <span data-i18n="form_badge">Candidature</span>
+        <!-- Application Form Section (#reserve) -->
+        <section id="reserve" class="section-padding">
+            <div class="container" style="max-width: 760px;">
+                <div class="glass-card form-stage-card" style="border: 1px solid var(--border-glass-bright); border-radius: 20px; padding: 40px 32px;">
+                    <div class="badge text-center" style="display: table; margin: 0 auto 12px;">
+                        <span class="badge-dot"></span> <span data-i18n="form_badge">Candidature Privée</span>
                     </div>
-                    <h2 class="section-title" data-i18n="form_title" style="margin-bottom: 12px;">Rejoindre l'Écosystème</h2>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 40px; line-height: 1.6;" data-i18n="form_subtitle">
-                        Pour préserver la qualité de notre réseau, l'accès au club et aux dîners privés se fait uniquement sur sélection. Soumettez votre demande d'admission ci-dessous.
+                    <h2 class="section-title text-center" data-i18n="form_title" style="margin-bottom: 12px;">Rejoindre l'Écosystème</h2>
+                    <p class="text-center" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 32px; line-height: 1.6;" data-i18n="form_subtitle">
+                        Pour préserver la qualité de notre réseau, l'accès au club et aux événements se fait uniquement sur sélection. Soumettez votre demande d'admission ci-dessous.
                     </p>
-                    <div class="w-full">
-                        <!-- Klaviyo Vetting Form (VLT6Ev) -->
-                        <div class="klaviyo-form-VLT6Ev"></div>
-                    </div>
+
+                    <form id="ecosystem-application-form" onsubmit="submitEcosystemForm(event)">
+                        <!-- Profile Selection Cards -->
+                        <div class="form-group">
+                            <label class="form-label">Quel est votre profil principal ? *</label>
+                            <div class="profile-toggle-grid">
+                                <div class="profile-option-card active" id="profile-card-entrepreneur" onclick="selectProfileType('entrepreneur')">
+                                    <input type="radio" name="profile_type" value="entrepreneur" checked style="display: none;">
+                                    <div class="profile-option-icon">💼</div>
+                                    <div class="profile-option-text">
+                                        <strong>Entrepreneur / Fondateur</strong>
+                                        <span>Propriétaire d'entreprise, indépendant, créateur</span>
+                                    </div>
+                                </div>
+                                <div class="profile-option-card" id="profile-card-professional" onclick="selectProfileType('professional')">
+                                    <input type="radio" name="profile_type" value="professional" style="display: none;">
+                                    <div class="profile-option-icon">👔</div>
+                                    <div class="profile-option-text">
+                                        <strong>Professionnel / Cadre</strong>
+                                        <span>Salarié, cadre dirigeant, consultant, expert</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Common Fields: Contact Info -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="app_firstname" class="form-label">Prénom *</label>
+                                <input type="text" id="app_firstname" class="form-input" required placeholder="Ex: Alex">
+                            </div>
+                            <div class="form-group">
+                                <label for="app_lastname" class="form-label">Nom *</label>
+                                <input type="text" id="app_lastname" class="form-input" required placeholder="Ex: Diop">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="app_email" class="form-label">Adresse Courriel *</label>
+                                <input type="email" id="app_email" class="form-input" required placeholder="alex@exemple.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="app_phone" class="form-label">Téléphone *</label>
+                                <input type="tel" id="app_phone" class="form-input" required placeholder="+1 (514) 000-0000">
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Block: Entrepreneur Fields (Default Visible) -->
+                        <div id="block-entrepreneur-fields">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="app_company" class="form-label">Nom de l'entreprise *</label>
+                                    <input type="text" id="app_company" class="form-input" required placeholder="Ex: Acme Solutions">
+                                </div>
+                                <div class="form-group">
+                                    <label for="app_industry" class="form-label">Secteur d'activité *</label>
+                                    <input type="text" id="app_industry" class="form-input" required placeholder="Ex: Immobilier, E-commerce, Tech...">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="app_revenue" class="form-label">Chiffre d'affaires annuel approx. *</label>
+                                    <select id="app_revenue" class="form-select" required>
+                                        <option value="">Sélectionnez une tranche</option>
+                                        <option value="Démarrage (< 50k$)">Démarrage (< 50k$ CAD)</option>
+                                        <option value="50k$ - 250k$">50k$ - 250k$ CAD</option>
+                                        <option value="250k$ - 1M$">250k$ - 1M$ CAD</option>
+                                        <option value="1M$ - 5M$">1M$ - 5M$ CAD</option>
+                                        <option value="5M$+">5M$+ CAD</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="app_website" class="form-label">Lien Web / Instagram / LinkedIn *</label>
+                                    <input type="url" id="app_website" class="form-input" required placeholder="https://instagram.com/compte ou site.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Block: Professional Fields (Hidden by Default) -->
+                        <div id="block-professional-fields" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="app_job_title" class="form-label">Intitulé du poste / Rôle *</label>
+                                    <input type="text" id="app_job_title" class="form-input" placeholder="Ex: Directeur des Opérations, Broker...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="app_company_org" class="form-label">Entreprise / Organisation *</label>
+                                    <input type="text" id="app_company_org" class="form-input" placeholder="Ex: Hydro-Québec, Banque...">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="app_linkedin" class="form-label">Profil LinkedIn *</label>
+                                <input type="url" id="app_linkedin" class="form-input" placeholder="https://linkedin.com/in/votreprofil">
+                            </div>
+                        </div>
+
+                        <!-- Form Feedback & Submit -->
+                        <div id="app-form-feedback" style="display: none; padding: 14px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 16px; text-align: center;"></div>
+
+                        <button type="submit" id="app-submit-btn" class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 1rem; margin-top: 10px;">
+                            <span>Soumettre ma Candidature</span>
+                            <span class="arrow">→</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </section>
