@@ -394,8 +394,8 @@ window.selectProfileType = function(type) {
     }
 };
 
-// Global Webhook URL (To be set when provided by user)
-window.GHL_ECOSYSTEM_WEBHOOK_URL = "";
+// Global Webhook URL for GoHighLevel (GHL) Ecosystem Application Form
+window.GHL_ECOSYSTEM_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/GMPAvtr8yDaqTNPKmQxN/webhook-trigger/2f0f5519-28d5-41fa-ba0f-c97fb36de1e6";
 
 window.submitEcosystemForm = async function(event) {
     event.preventDefault();
