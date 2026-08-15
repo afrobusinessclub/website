@@ -375,11 +375,9 @@ window.selectProfileType = function(type) {
         document.getElementById('app_company')?.setAttribute('required', 'required');
         document.getElementById('app_industry')?.setAttribute('required', 'required');
         document.getElementById('app_revenue')?.setAttribute('required', 'required');
-        document.getElementById('app_website')?.setAttribute('required', 'required');
 
         document.getElementById('app_job_title')?.removeAttribute('required');
         document.getElementById('app_company_org')?.removeAttribute('required');
-        document.getElementById('app_linkedin')?.removeAttribute('required');
     } else {
         cardProfessional.classList.add('active');
         cardEntrepreneur.classList.remove('active');
@@ -390,11 +388,9 @@ window.selectProfileType = function(type) {
         document.getElementById('app_company')?.removeAttribute('required');
         document.getElementById('app_industry')?.removeAttribute('required');
         document.getElementById('app_revenue')?.removeAttribute('required');
-        document.getElementById('app_website')?.removeAttribute('required');
 
         document.getElementById('app_job_title')?.setAttribute('required', 'required');
         document.getElementById('app_company_org')?.setAttribute('required', 'required');
-        document.getElementById('app_linkedin')?.setAttribute('required', 'required');
     }
 };
 
@@ -421,12 +417,10 @@ window.submitEcosystemForm = async function(event) {
         company_name: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_company')?.value.trim() || '') : '',
         industry: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_industry')?.value.trim() || '') : '',
         revenue_range: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_revenue')?.value || '') : '',
-        website_social: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_website')?.value.trim() || '') : '',
 
         // Professional Fields
         job_title: selectedProfileType === 'professional' ? (document.getElementById('app_job_title')?.value.trim() || '') : '',
         company_org: selectedProfileType === 'professional' ? (document.getElementById('app_company_org')?.value.trim() || '') : '',
-        linkedin: selectedProfileType === 'professional' ? (document.getElementById('app_linkedin')?.value.trim() || '') : '',
         
         source: 'Formulaire Candidature Écosystème',
         submitted_at: new Date().toISOString()

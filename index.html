@@ -400,22 +400,22 @@
                     <form id="ecosystem-application-form" onsubmit="submitEcosystemForm(event)">
                         <!-- Profile Selection Cards -->
                         <div class="form-group">
-                            <label class="form-label">Quel est votre profil principal ? *</label>
+                            <label class="form-label" data-i18n="form_profile_question">Quel est votre profil principal ? *</label>
                             <div class="profile-toggle-grid">
                                 <div class="profile-option-card active" id="profile-card-entrepreneur" onclick="selectProfileType('entrepreneur')">
                                     <input type="radio" name="profile_type" value="entrepreneur" checked style="display: none;">
                                     <div class="profile-option-icon">💼</div>
                                     <div class="profile-option-text">
-                                        <strong>Entrepreneur / Fondateur</strong>
-                                        <span>Propriétaire d'entreprise, indépendant, créateur</span>
+                                        <strong data-i18n="form_profile_entrepreneur_title">Entrepreneur / Fondateur</strong>
+                                        <span data-i18n="form_profile_entrepreneur_desc">Propriétaire d'entreprise, indépendant, créateur</span>
                                     </div>
                                 </div>
                                 <div class="profile-option-card" id="profile-card-professional" onclick="selectProfileType('professional')">
                                     <input type="radio" name="profile_type" value="professional" style="display: none;">
                                     <div class="profile-option-icon">👔</div>
                                     <div class="profile-option-text">
-                                        <strong>Professionnel / Cadre</strong>
-                                        <span>Salarié, cadre dirigeant, consultant, expert</span>
+                                        <strong data-i18n="form_profile_professional_title">Professionnel / Cadre</strong>
+                                        <span data-i18n="form_profile_professional_desc">Salarié, cadre dirigeant, consultant, expert</span>
                                     </div>
                                 </div>
                             </div>
@@ -424,22 +424,22 @@
                         <!-- Common Fields: Contact Info -->
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="app_firstname" class="form-label">Prénom *</label>
+                                <label for="app_firstname" class="form-label" data-i18n="form_label_firstname">Prénom *</label>
                                 <input type="text" id="app_firstname" class="form-input" required placeholder="Ex: Alex">
                             </div>
                             <div class="form-group">
-                                <label for="app_lastname" class="form-label">Nom *</label>
+                                <label for="app_lastname" class="form-label" data-i18n="form_label_lastname">Nom *</label>
                                 <input type="text" id="app_lastname" class="form-input" required placeholder="Ex: Diop">
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="app_email" class="form-label">Adresse Courriel *</label>
+                                <label for="app_email" class="form-label" data-i18n="form_label_email">Adresse Courriel *</label>
                                 <input type="email" id="app_email" class="form-input" required placeholder="alex@exemple.com">
                             </div>
                             <div class="form-group">
-                                <label for="app_phone" class="form-label">Téléphone *</label>
+                                <label for="app_phone" class="form-label" data-i18n="form_label_phone">Téléphone *</label>
                                 <input type="tel" id="app_phone" class="form-input" required placeholder="+1 (514) 000-0000">
                             </div>
                         </div>
@@ -448,30 +448,24 @@
                         <div id="block-entrepreneur-fields">
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label for="app_company" class="form-label">Nom de l'entreprise *</label>
+                                    <label for="app_company" class="form-label" data-i18n="form_label_company">Nom de l'entreprise *</label>
                                     <input type="text" id="app_company" class="form-input" required placeholder="Ex: Acme Solutions">
                                 </div>
                                 <div class="form-group">
-                                    <label for="app_industry" class="form-label">Secteur d'activité *</label>
+                                    <label for="app_industry" class="form-label" data-i18n="form_label_industry">Secteur d'activité *</label>
                                     <input type="text" id="app_industry" class="form-input" required placeholder="Ex: Immobilier, E-commerce, Tech...">
                                 </div>
                             </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="app_revenue" class="form-label">Chiffre d'affaires annuel approx. *</label>
-                                    <select id="app_revenue" class="form-select" required>
-                                        <option value="">Sélectionnez une tranche</option>
-                                        <option value="Démarrage (< 50k$)">Démarrage (< 50k$ CAD)</option>
-                                        <option value="50k$ - 250k$">50k$ - 250k$ CAD</option>
-                                        <option value="250k$ - 1M$">250k$ - 1M$ CAD</option>
-                                        <option value="1M$ - 5M$">1M$ - 5M$ CAD</option>
-                                        <option value="5M$+">5M$+ CAD</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="app_website" class="form-label">Lien Web / Instagram / LinkedIn *</label>
-                                    <input type="url" id="app_website" class="form-input" required placeholder="https://instagram.com/compte ou site.com">
-                                </div>
+                            <div class="form-group">
+                                <label for="app_revenue" class="form-label" data-i18n="form_label_revenue">Chiffre d'affaires annuel approx. *</label>
+                                <select id="app_revenue" class="form-select" required>
+                                    <option value="" data-i18n="form_revenue_select">Sélectionnez une tranche</option>
+                                    <option value="Démarrage (< 50k$)">Démarrage (< 50k$ CAD)</option>
+                                    <option value="50k$ - 250k$">50k$ - 250k$ CAD</option>
+                                    <option value="250k$ - 1M$">250k$ - 1M$ CAD</option>
+                                    <option value="1M$ - 5M$">1M$ - 5M$ CAD</option>
+                                    <option value="5M$+">5M$+ CAD</option>
+                                </select>
                             </div>
                         </div>
 
@@ -479,17 +473,13 @@
                         <div id="block-professional-fields" style="display: none;">
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label for="app_job_title" class="form-label">Intitulé du poste / Rôle *</label>
+                                    <label for="app_job_title" class="form-label" data-i18n="form_label_job_title">Intitulé du poste / Rôle *</label>
                                     <input type="text" id="app_job_title" class="form-input" placeholder="Ex: Directeur des Opérations, Broker...">
                                 </div>
                                 <div class="form-group">
-                                    <label for="app_company_org" class="form-label">Entreprise / Organisation *</label>
+                                    <label for="app_company_org" class="form-label" data-i18n="form_label_company_org">Entreprise / Organisation *</label>
                                     <input type="text" id="app_company_org" class="form-input" placeholder="Ex: Hydro-Québec, Banque...">
                                 </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="app_linkedin" class="form-label">Profil LinkedIn *</label>
-                                <input type="url" id="app_linkedin" class="form-input" placeholder="https://linkedin.com/in/votreprofil">
                             </div>
                         </div>
 
@@ -497,7 +487,7 @@
                         <div id="app-form-feedback" style="display: none; padding: 14px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 16px; text-align: center;"></div>
 
                         <button type="submit" id="app-submit-btn" class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 1rem; margin-top: 10px;">
-                            <span>Soumettre ma Candidature</span>
+                            <span data-i18n="form_submit_btn">Soumettre ma Candidature</span>
                             <span class="arrow">→</span>
                         </button>
                     </form>
@@ -618,13 +608,27 @@
                 hero_tagline: "L'Écosystème des <br><span class=\"gold-glow-text\">Entrepreneurs <span class=\"amp-font\">&</span> Professionnels</span> <br>Afro-Descendants.",
                 hero_subtitle: "Cocktail mixers à haute énergie et dîners d'affaires privés pour connecter, échanger et propulser nos entreprises à Montréal.",
                 intro_heading: "Connecter les talents. Accélérer la croissance.",
-                stats_members_title: "1000+ abonnés",
-                metric_members_label: "Abonnés",
-                metric_events_label: "Événements",
-                metric_attendees_label: "Participants",
-                form_badge: "Candidature",
+                form_badge: "Candidature Privée",
                 form_title: "Rejoindre l'Écosystème",
-                form_subtitle: "Pour préserver la qualité de notre réseau, l'accès au club et aux dîners privés se fait uniquement sur sélection. Soumettez votre demande d'admission ci-dessous.",
+                form_subtitle: "Pour préserver la qualité de notre réseau, l'accès au club et aux événements se fait uniquement sur sélection. Soumettez votre candidature ci-dessous.",
+                form_profile_question: "Quel est votre profil principal ? *",
+                form_profile_entrepreneur_title: "Entrepreneur / Fondateur",
+                form_profile_entrepreneur_desc: "Propriétaire d'entreprise, indépendant, créateur",
+                form_profile_professional_title: "Professionnel / Cadre",
+                form_profile_professional_desc: "Salarié, cadre dirigeant, consultant, expert",
+                form_label_firstname: "Prénom *",
+                form_label_lastname: "Nom *",
+                form_label_email: "Adresse Courriel *",
+                form_label_phone: "Téléphone *",
+                form_label_company: "Nom de l'entreprise *",
+                form_label_industry: "Secteur d'activité *",
+                form_label_revenue: "Chiffre d'affaires annuel approx. *",
+                form_revenue_select: "Sélectionnez une tranche",
+                form_label_website: "Lien Web / Instagram / LinkedIn *",
+                form_label_job_title: "Intitulé du poste / Rôle *",
+                form_label_company_org: "Entreprise / Organisation *",
+                form_label_linkedin: "Profil LinkedIn *",
+                form_submit_btn: "Soumettre ma Candidature",
                 pillars_heading: "Un espace pour chaque étape de votre croissance.",
                 
                 pillar1_title: "Cocktail Mixers <span class=\"amp-font\">&</span> Panels",
@@ -651,8 +655,6 @@
                 photo_v1_label: "Cocktail Mixers",
                 photo_v2_label: "Panels <span class=\"amp-font\">&</span> Masterclasses",
                 photo_v3_label: "Réseautage <span class=\"amp-font\">&</span> Partenariats",
-
-
 
                 testimonials_title: "Ce qu'en disent les précédents participants",
                 testimonial_1_text: '"Rejoindre cet écosystème m\'a permis d\'élargir considérablement mon réseau d\'affaires à Montréal. Les cocktail mixers et les panels d\'experts offrent des opportunités de connexions réelles et immédiates avec d\'autres décideurs engagés."',
@@ -692,9 +694,31 @@
                 metric_members_label: "Subscribers",
                 metric_events_label: "Events",
                 metric_attendees_label: "Attendees",
-                form_badge: "Application",
+                form_badge: "Private Application",
                 form_title: "Join the Ecosystem",
-                form_subtitle: "To preserve the quality of our network, access to the club and private dinners is strictly curated. Submit your admission request below.",
+                form_subtitle: "To preserve network quality, access to the club and events is strictly by application. Submit your request below.",
+                form_profile_question: "What is your primary profile? *",
+                form_profile_entrepreneur_title: "Entrepreneur / Founder",
+                form_profile_entrepreneur_desc: "Business owner, founder, freelancer, creator",
+                form_profile_professional_title: "Professional / Executive",
+                form_profile_professional_desc: "Employee, executive, consultant, expert",
+                form_label_firstname: "First Name *",
+                form_label_lastname: "Last Name *",
+                form_label_email: "Email Address *",
+                form_label_phone: "Phone Number *",
+                form_label_company: "Company Name *",
+                form_label_industry: "Industry / Sector *",
+                form_label_revenue: "Approx. Annual Revenue *",
+                form_revenue_select: "Select a range",
+                form_label_website: "Website / Instagram / LinkedIn Link *",
+                form_label_job_title: "Job Title / Role *",
+                form_label_company_org: "Company / Organization *",
+                form_label_linkedin: "LinkedIn Profile *",
+                form_submit_btn: "Submit Application",
+                stats_members_title: "1000+ Subscribers",
+                metric_members_label: "Subscribers",
+                metric_events_label: "Events",
+                metric_attendees_label: "Attendees",
                 pillars_heading: "A Room For Every Stage of Growth.",
                 
                 pillar1_title: "Cocktail Mixers <span class=\"amp-font\">&</span> Panels",
