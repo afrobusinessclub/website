@@ -15,8 +15,8 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/ABC logo.png">
     
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts (Outfit & Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -49,22 +49,20 @@
 </head>
 <body>
 
-    <!-- Ambient Glowing Background Orbs -->
-    <div class="ambient-bg" aria-hidden="true">
-        <div class="orb orb-gold"></div>
-        <div class="orb orb-bronze"></div>
-    </div>
+    <!-- Ambient Glowing Background & Pattern Layers -->
+    <div class="ambient-mesh"></div>
+    <div class="pattern-overlay"></div>
 
     <!-- Navigation Header -->
     <header class="navbar" id="navbar">
         <div class="container nav-container">
             <a href="#" class="brand-logo">
-                AFRO <span class="logo-tag">BUSINESS CLUB</span>
+                <img src="assets/ABC logo.png" alt="Afro Business Club Logo" style="height: 32px; mix-blend-mode: screen;">
+                <span class="brand-text">AFRO BUSINESS CLUB</span>
             </a>
             
             <ul class="nav-links">
-                <li><a href="#ecosystem" data-i18n="nav_formulas">Formules</a></li>
-                <li><a href="#atmosphere" data-i18n="nav_atmosphere">Ambiance</a></li>
+                <li><a href="dinner/index.html">Dîner</a></li>
                 <li><a href="#testimonials" data-i18n="nav_testimonials">Témoignages</a></li>
                 <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
             </ul>
@@ -82,8 +80,7 @@
 
         <!-- Mobile Menu Drawer -->
         <div class="mobile-menu" id="mobileMenu">
-            <a href="#ecosystem" class="mobile-nav-link" data-i18n="nav_formulas">Formules</a>
-            <a href="#atmosphere" class="mobile-nav-link" data-i18n="nav_atmosphere">Ambiance</a>
+            <a href="dinner/index.html" class="mobile-nav-link">Dîner</a>
             <a href="#testimonials" class="mobile-nav-link" data-i18n="nav_testimonials">Témoignages</a>
             <a href="#faq" class="mobile-nav-link" data-i18n="nav_faq">FAQ</a>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
