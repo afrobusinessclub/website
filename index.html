@@ -446,26 +446,24 @@
 
                         <!-- Dynamic Block: Entrepreneur Fields (Default Visible) -->
                         <div id="block-entrepreneur-fields">
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="app_company" class="form-label" data-i18n="form_label_company">Nom de l'entreprise *</label>
-                                    <input type="text" id="app_company" class="form-input" required placeholder="Ex: Acme Solutions">
-                                </div>
-                                <div class="form-group">
-                                    <label for="app_industry" class="form-label" data-i18n="form_label_industry">Secteur d'activité *</label>
-                                    <input type="text" id="app_industry" class="form-input" required placeholder="Ex: Immobilier, E-commerce, Tech...">
-                                </div>
+                            <div class="form-group">
+                                <label for="app_company" class="form-label" data-i18n="form_label_company">Nom de l'entreprise / Projet *</label>
+                                <input type="text" id="app_company" class="form-input" required placeholder="Ex: Brand Luxe Co.">
                             </div>
                             <div class="form-group">
-                                <label for="app_revenue" class="form-label" data-i18n="form_label_revenue">Chiffre d'affaires annuel approx. *</label>
+                                <label for="app_revenue" class="form-label" data-i18n="form_label_revenue">Stade actuel de votre entreprise *</label>
                                 <select id="app_revenue" class="form-select" required>
-                                    <option value="" data-i18n="form_revenue_select">Sélectionnez une tranche</option>
-                                    <option value="Démarrage (< 50k$)">Démarrage (< 50k$ CAD)</option>
-                                    <option value="50k$ - 250k$">50k$ - 250k$ CAD</option>
-                                    <option value="250k$ - 1M$">250k$ - 1M$ CAD</option>
-                                    <option value="1M$ - 5M$">1M$ - 5M$ CAD</option>
-                                    <option value="5M$+">5M$+ CAD</option>
+                                    <option value="" disabled selected data-i18n="form_revenue_select">Sélectionnez votre tranche d'activité</option>
+                                    <option value="Lancement / Moins de 20k$ / an" data-i18n="form_revenue_opt1">Lancement / Moins de 20k$ / an</option>
+                                    <option value="20k$ à 100k$ / an" data-i18n="form_revenue_opt2">20k$ à 100k$ / an</option>
+                                    <option value="100k$ à 500k$ / an" data-i18n="form_revenue_opt3">100k$ à 500k$ / an</option>
+                                    <option value="500k$ à 1M$ / an" data-i18n="form_revenue_opt4">500k$ à 1M$ / an</option>
+                                    <option value="Plus de 1M$ / an" data-i18n="form_revenue_opt5">Plus de 1M$ / an</option>
                                 </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="app_business_desc" class="form-label" data-i18n="form_label_business_desc">Décrivez brièvement ce que fait votre entreprise *</label>
+                                <textarea id="app_business_desc" class="form-input" rows="4" style="min-height: 100px; resize: vertical;" required placeholder="Ex: Marque DTC de soins capillaires naturels, marque de prêt-à-porter écoresponsable, agence de services..."></textarea>
                             </div>
                         </div>
 
@@ -620,14 +618,17 @@
                 form_label_lastname: "Nom *",
                 form_label_email: "Adresse Courriel *",
                 form_label_phone: "Téléphone *",
-                form_label_company: "Nom de l'entreprise *",
-                form_label_industry: "Secteur d'activité *",
-                form_label_revenue: "Chiffre d'affaires annuel approx. *",
-                form_revenue_select: "Sélectionnez une tranche",
-                form_label_website: "Lien Web / Instagram / LinkedIn *",
+                form_label_company: "Nom de l'entreprise / Projet *",
+                form_label_revenue: "Stade actuel de votre entreprise *",
+                form_revenue_select: "Sélectionnez votre tranche d'activité",
+                form_revenue_opt1: "Lancement / Moins de 20k$ / an",
+                form_revenue_opt2: "20k$ à 100k$ / an",
+                form_revenue_opt3: "100k$ à 500k$ / an",
+                form_revenue_opt4: "500k$ à 1M$ / an",
+                form_revenue_opt5: "Plus de 1M$ / an",
+                form_label_business_desc: "Décrivez brièvement ce que fait votre entreprise *",
                 form_label_job_title: "Intitulé du poste / Rôle *",
                 form_label_company_org: "Entreprise / Organisation *",
-                form_label_linkedin: "Profil LinkedIn *",
                 form_submit_btn: "Soumettre ma Candidature",
                 pillars_heading: "Un espace pour chaque étape de votre croissance.",
                 
@@ -706,14 +707,17 @@
                 form_label_lastname: "Last Name *",
                 form_label_email: "Email Address *",
                 form_label_phone: "Phone Number *",
-                form_label_company: "Company Name *",
-                form_label_industry: "Industry / Sector *",
-                form_label_revenue: "Approx. Annual Revenue *",
-                form_revenue_select: "Select a range",
-                form_label_website: "Website / Instagram / LinkedIn Link *",
+                form_label_company: "Company Name / Project *",
+                form_label_revenue: "Current Stage of Your Business *",
+                form_revenue_select: "Select your revenue stage",
+                form_revenue_opt1: "Launch / Under $20k / year",
+                form_revenue_opt2: "$20k to $100k / year",
+                form_revenue_opt3: "$100k to $500k / year",
+                form_revenue_opt4: "$500k to $1M / year",
+                form_revenue_opt5: "Over $1M / year",
+                form_label_business_desc: "Briefly describe what your business does *",
                 form_label_job_title: "Job Title / Role *",
                 form_label_company_org: "Company / Organization *",
-                form_label_linkedin: "LinkedIn Profile *",
                 form_submit_btn: "Submit Application",
                 stats_members_title: "1000+ Subscribers",
                 metric_members_label: "Subscribers",

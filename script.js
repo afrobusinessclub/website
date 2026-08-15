@@ -373,8 +373,8 @@ window.selectProfileType = function(type) {
 
         // Update inputs required attribute
         document.getElementById('app_company')?.setAttribute('required', 'required');
-        document.getElementById('app_industry')?.setAttribute('required', 'required');
         document.getElementById('app_revenue')?.setAttribute('required', 'required');
+        document.getElementById('app_business_desc')?.setAttribute('required', 'required');
 
         document.getElementById('app_job_title')?.removeAttribute('required');
         document.getElementById('app_company_org')?.removeAttribute('required');
@@ -386,8 +386,8 @@ window.selectProfileType = function(type) {
 
         // Update inputs required attribute
         document.getElementById('app_company')?.removeAttribute('required');
-        document.getElementById('app_industry')?.removeAttribute('required');
         document.getElementById('app_revenue')?.removeAttribute('required');
+        document.getElementById('app_business_desc')?.removeAttribute('required');
 
         document.getElementById('app_job_title')?.setAttribute('required', 'required');
         document.getElementById('app_company_org')?.setAttribute('required', 'required');
@@ -413,10 +413,10 @@ window.submitEcosystemForm = async function(event) {
         phone: document.getElementById('app_phone')?.value.trim() || '',
         profile_type: selectedProfileType === 'entrepreneur' ? 'Entrepreneur / Fondateur' : 'Professionnel / Cadre',
         
-        // Entrepreneur Fields
+        // Entrepreneur Fields (Matching Dinner Form)
         company_name: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_company')?.value.trim() || '') : '',
-        industry: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_industry')?.value.trim() || '') : '',
         revenue_range: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_revenue')?.value || '') : '',
+        business_description: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_business_desc')?.value.trim() || '') : '',
 
         // Professional Fields
         job_title: selectedProfileType === 'professional' ? (document.getElementById('app_job_title')?.value.trim() || '') : '',
