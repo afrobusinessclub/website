@@ -394,16 +394,17 @@ window.selectProfileType = function(type) {
     }
 };
 
-// Global Webhook URL for GoHighLevel (GHL) Ecosystem Application Form
-window.GHL_ECOSYSTEM_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/GMPAvtr8yDaqTNPKmQxN/webhook-trigger/2f0f5519-28d5-41fa-ba0f-c97fb36de1e6";
+// Kit Form ID for Ecosystem Application & Newsletter (replaced cancelled GHL webhook)
+window.KIT_FORM_URL = "https://app.kit.com/forms/10351931/subscriptions";
 
 window.submitEcosystemForm = async function(event) {
     event.preventDefault();
     const btn = document.getElementById('app-submit-btn');
     const feedback = document.getElementById('app-form-feedback');
 
+    const isEn = document.documentElement.lang === 'en';
     if (btn) btn.disabled = true;
-    if (btn) btn.innerHTML = '<span>Transmission de votre candidature...</span>';
+    if (btn) btn.innerHTML = isEn ? '<span>Joining...</span>' : '<span>Inscription...</span>';
     if (feedback) feedback.style.display = 'none';
 
     const payload = {
@@ -412,6 +413,7 @@ window.submitEcosystemForm = async function(event) {
         email: document.getElementById('app_email')?.value.trim() || '',
         phone: document.getElementById('app_phone')?.value.trim() || '',
         profile_type: selectedProfileType === 'entrepreneur' ? 'Entrepreneur / Fondateur' : 'Professionnel / Cadre',
+        is_entrepreneur: selectedProfileType === 'entrepreneur',
         
         // Entrepreneur Fields (Matching Dinner Form)
         company_name: selectedProfileType === 'entrepreneur' ? (document.getElementById('app_company')?.value.trim() || '') : '',
@@ -435,24 +437,37 @@ window.submitEcosystemForm = async function(event) {
     }
 
     try {
-        if (window.GHL_ECOSYSTEM_WEBHOOK_URL) {
-            await fetch(window.GHL_ECOSYSTEM_WEBHOOK_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-        }
+        const body = new FormData();
+        body.append('email_address', payload.email);
+        if (payload.first_name) body.append('first_name', payload.first_name);
+        if (payload.last_name) body.append('fields[last_name]', payload.last_name);
+        if (payload.phone) body.append('fields[phone]', payload.phone);
+        if (payload.profile_type) body.append('fields[profile_type]', payload.profile_type);
+        const companyVal = payload.company_name || payload.company_org;
+        if (companyVal) body.append('fields[company]', companyVal);
+        if (payload.revenue_range) body.append('fields[business_stage]', payload.revenue_range);
+        if (payload.business_description) body.append('fields[business_description]', payload.business_description);
+        if (payload.job_title) body.append('fields[job_title]', payload.job_title);
+
+        const resp = await fetch(window.KIT_FORM_URL, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body
+        });
+        if (!resp.ok) throw new Error('Kit form submission failed');
 
         if (feedback) {
             feedback.style.display = 'block';
             feedback.style.background = 'rgba(45, 106, 79, 0.2)';
             feedback.style.border = '1px solid rgba(45, 106, 79, 0.5)';
             feedback.style.color = '#52B788';
-            feedback.innerHTML = '✓ Votre candidature a été soumise avec succès ! Notre équipe vous recontactera sous peu.';
+            feedback.innerHTML = isEn
+                ? '✓ You are on the list. Watch your inbox on Friday.'
+                : '✓ Tu es sur la liste. Surveille ta boîte courriel vendredi.';
         }
 
         document.getElementById('ecosystem-application-form')?.reset();
-        if (btn) btn.innerHTML = '<span>Candidature Transmise !</span>';
+        if (btn) btn.innerHTML = isEn ? '<span>Subscribed!</span>' : '<span>Inscrit !</span>';
     } catch (err) {
         console.error('Submission error:', err);
         if (feedback) {
@@ -460,11 +475,67 @@ window.submitEcosystemForm = async function(event) {
             feedback.style.background = 'rgba(239, 68, 68, 0.2)';
             feedback.style.border = '1px solid rgba(239, 68, 68, 0.5)';
             feedback.style.color = '#EF4444';
-            feedback.innerHTML = 'Une erreur est survenue lors de l’envoi. Veuillez réessayer.';
+            feedback.innerHTML = isEn
+                ? 'Something went wrong. Please try again.'
+                : 'Une erreur est survenue lors de l’envoi. Veuillez réessayer.';
         }
         if (btn) {
             btn.disabled = false;
-            btn.innerHTML = '<span>Soumettre ma Candidature</span><span class="arrow">→</span>';
+            btn.innerHTML = isEn ? '<span>Join the List</span><span class="arrow">→</span>' : '<span>Rejoindre la liste</span><span class="arrow">→</span>';
         }
+    }
+};
+
+// Kit Newsletter Form Handler (Form ID 10351931)
+window.submitNewsletterForm = async function(event) {
+    event.preventDefault();
+    const form = document.getElementById('abc-newsletter-form');
+    const btn = document.getElementById('nl-submit-btn');
+    const feedback = document.getElementById('nl-form-feedback');
+    const isEn = document.documentElement.lang === 'en';
+    const email = (document.getElementById('nl_email')?.value || '').trim();
+    const firstName = (document.getElementById('nl_firstname')?.value || '').trim();
+
+    if (btn) btn.disabled = true;
+    if (feedback) feedback.style.display = 'none';
+
+    try {
+        const body = new FormData();
+        body.append('email_address', email);
+        if (firstName) body.append('first_name', firstName);
+
+        const resp = await fetch('https://app.kit.com/forms/10351931/subscriptions', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body
+        });
+
+        if (!resp.ok) throw new Error('Kit subscription failed');
+
+        if (window.fbq) window.fbq('track', 'Lead');
+
+        if (feedback) {
+            feedback.style.display = 'block';
+            feedback.style.background = 'rgba(45, 106, 79, 0.2)';
+            feedback.style.border = '1px solid rgba(45, 106, 79, 0.5)';
+            feedback.style.color = '#52B788';
+            feedback.textContent = isEn
+                ? '✓ You are subscribed. Check your inbox on Friday.'
+                : '✓ Tu es inscrit. Surveille ta boîte courriel vendredi.';
+        }
+        form?.reset();
+    } catch (err) {
+        console.error('Newsletter error:', err);
+        if (feedback) {
+            feedback.style.display = 'block';
+            feedback.style.background = 'rgba(239, 68, 68, 0.2)';
+            feedback.style.border = '1px solid rgba(239, 68, 68, 0.5)';
+            feedback.style.color = '#EF4444';
+            feedback.textContent = isEn
+                ? 'Something went wrong. Please try again.'
+                : 'Une erreur est survenue. Réessaie dans un instant.';
+        }
+    } finally {
+        if (btn) btn.disabled = false;
     }
 };
